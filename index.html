@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Etera — Открывай свои грани</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23FAF8F4'/%3E%3Cpolygon points='14,2 15.3,10.9 20.8,7.2 17.1,12.7 26,14 17.1,15.3 20.8,20.8 15.3,17.1 14,26 12.7,17.1 7.2,20.8 10.9,15.3 2,14 10.9,12.7 7.2,7.2 12.7,10.9' fill='none' stroke='%231B1A17' stroke-width='1.35' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23B35C44'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230B0714'/%3E%3Cpolygon points='14,2 15.3,10.9 20.8,7.2 17.1,12.7 26,14 17.1,15.3 20.8,20.8 15.3,17.1 14,26 12.7,17.1 7.2,20.8 10.9,15.3 2,14 10.9,12.7 7.2,7.2 12.7,10.9' fill='none' stroke='%23E9D5FF' stroke-width='1.35' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='14' r='2.1' fill='%23DF7BFF'/%3E%3C/svg%3E">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -33,6 +33,7 @@
     --gold: #9A7442;
     --gold-soft: rgba(154, 116, 66, 0.12);
     --btn-bg: #1B1A17;
+    --btn-border: #1B1A17;
     --btn-ink: #FAF8F4;
     --svg-muted: rgba(27, 26, 23, 0.16);
     --svg-open: #FAF8F4;
@@ -76,6 +77,7 @@
     --gold: #8E6E46;
     --gold-soft: rgba(142, 110, 70, 0.12);
     --btn-bg: #203A2E;
+    --btn-border: #203A2E;
     --btn-ink: #F5F8F4;
     --svg-muted: rgba(23, 35, 29, 0.16);
     --svg-open: #F6F9F5;
@@ -88,6 +90,7 @@
   }
 
   .landing-shell[data-palette="obsidian"] {
+    color-scheme: dark;
     --bg: #111214;
     --bg-subtle: #181A1E;
     --surface: #1A1C20;
@@ -105,6 +108,7 @@
     --gold: #D4AE7A;
     --gold-soft: rgba(212, 174, 122, 0.13);
     --btn-bg: #EDE8DE;
+    --btn-border: #EDE8DE;
     --btn-ink: #121316;
     --svg-muted: rgba(242, 239, 233, 0.17);
     --svg-open: #17191D;
@@ -134,6 +138,7 @@
     --gold: #9B7152;
     --gold-soft: rgba(155, 113, 82, 0.12);
     --btn-bg: #2E1F21;
+    --btn-border: #2E1F21;
     --btn-ink: #FBF6F4;
     --svg-muted: rgba(36, 27, 26, 0.16);
     --svg-open: #FBF6F4;
@@ -143,6 +148,91 @@
     --svg-def-d: #6A637D;
     --svg-spark: #B56E4B;
     --shadow-soft: 0 12px 34px rgba(36, 27, 26, 0.05);
+  }
+
+  /* 05 ULTRAVIOLET DIAMOND & OBSIDIAN CONTOURS (Nadya's signature aesthetic) */
+  .landing-shell[data-palette="ultraviolet"] {
+    color-scheme: dark;
+    --bg: #07050D;
+    --bg-subtle: #110B1E;
+    --surface: #130D22;
+    --surface-tint: #1A1130;
+    --ink: #F7F2FF;
+    --ink-soft: #CBBCE2;
+    --ink-muted: #9885B8;
+    --line: rgba(192, 132, 252, 0.22);
+    --line-strong: rgba(223, 155, 255, 0.44);
+    --accent: #E27DFF;
+    --accent-soft: rgba(192, 132, 252, 0.16);
+    --accent-border: rgba(226, 125, 255, 0.48);
+    --accent-2: #A78BFA;
+    --accent-2-soft: rgba(167, 139, 250, 0.16);
+    --gold: #F5B7FF;
+    --gold-soft: rgba(245, 183, 255, 0.15);
+    --btn-bg: linear-gradient(135deg, #8B35EA 0%, #C026D3 100%);
+    --btn-border: rgba(245, 208, 254, 0.42);
+    --btn-ink: #FFFFFF;
+    --svg-muted: rgba(216, 180, 254, 0.24);
+    --svg-open: #0A0712;
+    --svg-def-a: #B935E8;
+    --svg-def-b: #6D35D9;
+    --svg-def-c: #9333EA;
+    --svg-def-d: #5346E5;
+    --svg-spark: #F472FF;
+    --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.62);
+    background-color: #07050D;
+    background-image:
+      linear-gradient(132deg, rgba(217, 70, 239, 0.08) 0%, transparent 26%, rgba(139, 92, 246, 0.10) 48%, transparent 66%, rgba(240, 171, 252, 0.07) 100%),
+      radial-gradient(ellipse 68% 30% at 16% 3%, rgba(168, 85, 247, 0.26), transparent 62%),
+      radial-gradient(ellipse 56% 24% at 86% 11%, rgba(217, 70, 239, 0.20), transparent 60%),
+      radial-gradient(ellipse 72% 28% at 50% 52%, rgba(109, 40, 217, 0.18), transparent 68%);
+  }
+
+  .landing-shell[data-palette="ultraviolet"] .lab-bar {
+    background: rgba(11, 7, 20, 0.92);
+    border-bottom-color: rgba(192, 132, 252, 0.24);
+  }
+  .landing-shell[data-palette="ultraviolet"] .brand svg {
+    filter: drop-shadow(0 0 7px rgba(226, 125, 255, 0.72));
+  }
+  .landing-shell[data-palette="ultraviolet"] .calc-card,
+  .landing-shell[data-palette="ultraviolet"] .demo-frame,
+  .landing-shell[data-palette="ultraviolet"] .synth-card,
+  .landing-shell[data-palette="ultraviolet"] .gift-banner,
+  .landing-shell[data-palette="ultraviolet"] .price-card,
+  .landing-shell[data-palette="ultraviolet"] .overview-pill {
+    background: linear-gradient(155deg, rgba(27, 17, 50, 0.94) 0%, rgba(11, 7, 21, 0.98) 100%);
+    border-color: rgba(216, 180, 254, 0.28);
+    box-shadow: 0 0 0 1.5px #030206, inset 0 1px 0 rgba(245, 208, 254, 0.24), 0 14px 36px rgba(0, 0, 0, 0.56);
+  }
+  .landing-shell[data-palette="ultraviolet"] .price-card.featured {
+    border-color: rgba(226, 125, 255, 0.58);
+    box-shadow: 0 0 0 1.5px #030206, inset 0 1px 0 rgba(250, 232, 255, 0.36), 0 0 30px rgba(168, 85, 247, 0.24);
+  }
+  .landing-shell[data-palette="ultraviolet"] .map-canvas,
+  .landing-shell[data-palette="ultraviolet"] .booklet-mock {
+    background:
+      linear-gradient(135deg, rgba(240, 171, 252, 0.08) 0%, transparent 45%, rgba(139, 92, 246, 0.10) 100%),
+      radial-gradient(circle at 50% 35%, rgba(147, 51, 234, 0.20), rgba(7, 4, 14, 0.96) 72%);
+    border-color: rgba(216, 180, 254, 0.26);
+    box-shadow: inset 0 0 0 1.5px #030206, inset 0 1px 0 rgba(245, 208, 254, 0.22);
+  }
+  .landing-shell[data-palette="ultraviolet"] .btn-primary {
+    border-color: rgba(245, 208, 254, 0.42);
+    box-shadow: 0 0 0 1.5px #040208, inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 22px rgba(168, 85, 247, 0.38);
+  }
+  .landing-shell[data-palette="ultraviolet"] #svg-hd polygon,
+  .landing-shell[data-palette="ultraviolet"] #svg-hd rect[rx="5"]:not([fill="var(--svg-open)"]),
+  .landing-shell[data-palette="ultraviolet"] #svg-matrix circle,
+  .landing-shell[data-palette="ultraviolet"] #svg-astro circle[r="11"] {
+    stroke: #040208;
+    stroke-opacity: 0.96;
+    stroke-width: 1.9;
+    filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.45));
+  }
+  .landing-shell[data-palette="ultraviolet"] .brief-box {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(226, 125, 255, 0.32);
   }
 
   /* ==================== STYLE LAB BAR ==================== */
@@ -200,7 +290,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.22);
     display: inline-block;
     flex-shrink: 0;
   }
@@ -295,9 +385,10 @@
     transition: opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     font-family: var(--font-sans);
   }
-  .btn:hover { opacity: 0.9; }
+  .btn:hover { opacity: 0.92; }
   .btn-primary {
     background: var(--btn-bg);
+    border-color: var(--btn-border);
     color: var(--btn-ink);
   }
   .btn-ghost {
@@ -312,7 +403,7 @@
 
   /* ==================== HERO ==================== */
   .hero {
-    padding: 42px 0 38px;
+    padding: 40px 0 36px;
     border-bottom: 1px solid var(--line);
   }
   .hero-grid {
@@ -323,7 +414,7 @@
   }
   @media (max-width: 700px) {
     .hero-grid { grid-template-columns: 1fr; gap: 22px; }
-    .hero { padding: 28px 0 28px; }
+    .hero { padding: 26px 0 26px; }
   }
   .eyebrow {
     display: inline-flex;
@@ -414,7 +505,7 @@
   .mode-tab.active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   }
   .person-label {
     font-size: 11px;
@@ -499,7 +590,7 @@
 
   /* ==================== SECTION BASE ==================== */
   .section {
-    padding: 40px 0;
+    padding: 38px 0;
     border-bottom: 1px solid var(--line);
   }
   .section:last-of-type { border-bottom: none; }
@@ -508,7 +599,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
   }
   .sec-kicker {
@@ -530,8 +621,45 @@
   .sec-sub {
     color: var(--ink-soft);
     font-size: 14px;
-    max-width: 50ch;
+    max-width: 54ch;
     margin: 6px 0 0;
+  }
+
+  /* ==================== STEP 1: PLAIN-LANGUAGE OVERVIEW STRIP ==================== */
+  .overview-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 680px) {
+    .overview-strip { grid-template-columns: 1fr; }
+  }
+  .overview-pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .ov-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .ov-v {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .ov-sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.42;
   }
 
   /* ==================== INTERACTIVE MAP DEMO ==================== */
@@ -539,7 +667,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .sys-tab {
     appearance: none;
@@ -558,12 +686,12 @@
   .sys-tab.active {
     background: var(--btn-bg);
     color: var(--btn-ink);
-    border-color: var(--btn-bg);
+    border-color: var(--btn-border);
   }
 
   .demo-frame {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
     gap: 18px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -590,6 +718,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 11.5px;
     color: var(--ink-muted);
   }
@@ -604,6 +733,14 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
+  .map-guide {
+    width: 100%;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+  }
   .map-svg {
     width: 100%;
     max-width: 245px;
@@ -614,9 +751,9 @@
     cursor: pointer;
     transition: opacity 0.16s ease, filter 0.16s ease;
   }
-  .clickable-node:hover { opacity: 0.82; }
+  .clickable-node:hover { opacity: 0.84; }
   .clickable-node.selected-node {
-    filter: drop-shadow(0 0 5px var(--accent));
+    filter: drop-shadow(0 0 6px var(--accent));
   }
 
   .inspector {
@@ -633,7 +770,7 @@
     flex-wrap: wrap;
   }
   .tier-badge {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -652,17 +789,41 @@
     font-family: var(--font-serif);
     font-size: 21px;
     line-height: 1.2;
-    margin: 4px 0 2px;
+    margin: 5px 0 3px;
   }
   .insp-meta {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--ink-muted);
     margin: 0 0 10px;
   }
-  .insp-body {
-    font-size: 13.8px;
-    color: var(--ink-soft);
-    margin: 0 0 10px;
+  .brief-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .brief-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-2);
+    margin-bottom: 3px;
+  }
+  .brief-text {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.48;
+    margin: 0;
+  }
+  .pro-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin: 0 0 6px;
   }
   .insp-split {
     display: grid;
@@ -676,12 +837,13 @@
     background: var(--bg-subtle);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 10px 11px;
+    padding: 9px 11px;
     font-size: 12.5px;
+    color: var(--ink-soft);
   }
   .mini-note b {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink-muted);
@@ -712,7 +874,7 @@
     color: var(--ink);
   }
 
-  /* BaZi + Jyotish inline visual inside map-canvas */
+  /* BaZi + Jyotish inline visual */
   .east-grid {
     width: 100%;
     display: flex;
@@ -788,7 +950,7 @@
   }
   .synth-card h3 {
     margin: 0 0 12px;
-    font-size: 14px;
+    font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--accent-2);
@@ -854,6 +1016,7 @@
   .booklet-top {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 10.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -905,10 +1068,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
   }
   .price-val {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 31px;
     margin: 6px 0 4px;
     line-height: 1.1;
   }
@@ -994,13 +1158,13 @@
 </style>
 </head>
 <body>
-<div class="landing-shell" id="shell" data-palette="alabaster">
+<div class="landing-shell" id="shell" data-palette="ultraviolet">
   <!-- LIVE VISUAL CONCEPT SWITCHER -->
   <div class="lab-bar">
     <div class="lab-left">
       <span class="lab-label" data-i18n="labTitle">Концепт визуала</span>
       <div class="palette-pills" role="group" aria-label="Visual themes">
-        <button class="pal-btn active" type="button" data-set-palette="alabaster">
+        <button class="pal-btn" type="button" data-set-palette="alabaster">
           <span class="dot" style="background:#FAF8F4;box-shadow:inset 0 0 0 3px #B35C44"></span>
           <span data-i18n="palAlabaster">01 Алебастр</span>
         </button>
@@ -1016,13 +1180,17 @@
           <span class="dot" style="background:#F4E9E5;box-shadow:inset 0 0 0 3px #82404D"></span>
           <span data-i18n="palQuartz">04 Кварц</span>
         </button>
+        <button class="pal-btn active" type="button" data-set-palette="ultraviolet">
+          <span class="dot" style="background:#0B0714;box-shadow:inset 0 0 0 3px #D946EF"></span>
+          <span data-i18n="palUltraviolet">05 Ультрафиолет</span>
+        </button>
       </div>
     </div>
     <div class="lang-switch" role="group" aria-label="Language">
       <button class="lang-btn active" type="button" data-set-lang="ru">RU</button>
       <button class="lang-btn" type="button" data-set-lang="en">EN</button>
     </div>
-    <div class="lab-note" id="paletteNote">Алебастр — тёплая бумажно-журнальная палитра и терракота: воздух, ясность и ноль «магического» шума.</div>
+    <div class="lab-note" id="paletteNote">05 Ультрафиолет — бриллиантовый космос с гранями, бликами и чёткими чёрными обсидиановыми контурами.</div>
   </div>
 
   <div class="inner">
@@ -1031,8 +1199,8 @@
       <a href="#top" class="brand">
         <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <polygon points="14,1.5 15.3,10.9 20.8,7.2 17.1,12.7 26.5,14 17.1,15.3 20.8,20.8 15.3,17.1 14,26.5 12.7,17.1 7.2,20.8 10.9,15.3 1.5,14 10.9,12.7 7.2,7.2 12.7,10.9" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-          <line x1="14" y1="5.5" x2="14" y2="22.5" stroke="currentColor" stroke-width="0.65" opacity="0.28"/>
-          <line x1="5.5" y1="14" x2="22.5" y2="14" stroke="currentColor" stroke-width="0.65" opacity="0.28"/>
+          <line x1="14" y1="5.5" x2="14" y2="22.5" stroke="currentColor" stroke-width="0.65" opacity="0.32"/>
+          <line x1="5.5" y1="14" x2="22.5" y2="14" stroke="currentColor" stroke-width="0.65" opacity="0.32"/>
           <circle cx="14" cy="14" r="1.9" fill="var(--accent)"/>
         </svg>
         <span class="brand-word">ETERA</span>
@@ -1057,7 +1225,7 @@
           </p>
           <div class="hero-facts">
             <span><i></i><em style="font-style:normal" data-i18n="fact1">Точность уровня NASA JPL</em></span>
-            <span><i></i><em style="font-style:normal" data-i18n="fact2">Учёт исторических часовых поясов</em></span>
+            <span><i></i><em style="font-style:normal" data-i18n="fact2">Исторические часовые пояса</em></span>
             <span><i></i><em style="font-style:normal" data-i18n="fact3">Без аккаунта и хранения ПДн</em></span>
           </div>
         </div>
@@ -1120,13 +1288,32 @@
       </div>
     </header>
 
-    <!-- INTERACTIVE MAP SHOWCASE -->
+    <!-- INTERACTIVE MAP SHOWCASE (STRUCTURED FOR BEGINNERS: SUMMARY FIRST -> MAP -> BRIEFING -> PRO) -->
     <section class="section" id="demo">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker" data-i18n="demoKicker">Интерактивный разбор</div>
-          <h2 data-i18n="demoTitle">Нажимайте на элементы карты — без заумных формул</h2>
-          <p class="sec-sub" data-i18n="demoSub">Базовая структура открыта сразу. Детальный разбор каждого центра, канала, аспекта и точки трения пары раскрывается по клику.</p>
+          <div class="sec-kicker" data-i18n="demoKicker">От общего к деталям · понятно даже с нуля</div>
+          <h2 data-i18n="demoTitle">Сначала суть простыми словами, затем клики по карте</h2>
+          <p class="sec-sub" data-i18n="demoSub">Не нужно разбираться в цифрах и терминах: сначала вы видите общую картину пары — много ли общего и дополняете ли вы друг друга, а затем по клику открываете краткий брифинг или глубокий разбор.</p>
+        </div>
+      </div>
+
+      <!-- STEP 1: PLAIN-LANGUAGE COUPLE OVERVIEW -->
+      <div class="overview-strip">
+        <div class="overview-pill">
+          <div class="ov-k" data-i18n="ov1k">1 · Сколько общего</div>
+          <div class="ov-v" data-i18n="ov1v">Много искры (5 из 5)</div>
+          <div class="ov-sub" data-i18n="ov1s">Сильное взаимное притяжение — рядом не бывает скучно, но нужен воздух.</div>
+        </div>
+        <div class="overview-pill">
+          <div class="ov-k" data-i18n="ov2k">2 · Дополняете ли друг друга</div>
+          <div class="ov-v" data-i18n="ov2v">Да, очень сильно (8 из 9)</div>
+          <div class="ov-sub" data-i18n="ov2s">Один даёт опору и энергию, второй — тонкое чутьё и эмоциональную глубину.</div>
+        </div>
+        <div class="overview-pill">
+          <div class="ov-k" data-i18n="ov3k">3 · Как сопрягаетесь</div>
+          <div class="ov-v" data-i18n="ov3v">Ярко, с 2 зонами трения</div>
+          <div class="ov-sub" data-i18n="ov3s">Это не «тихий автопилот» — честные правила на берегу решают 80% споров.</div>
         </div>
       </div>
 
@@ -1140,11 +1327,11 @@
       <div class="demo-frame">
         <div class="map-canvas">
           <div class="map-caption">
-            <span id="mapLabel">Бодиграф · Композит пары (8–1)</span>
-            <span class="hint-chip" data-i18n="clickHint">Кликабельно</span>
+            <span id="mapLabel">Human Design · Карта пары</span>
+            <span class="hint-chip" data-i18n="clickHint">Нажмите на элемент</span>
           </div>
 
-          <!-- SVG 1: HUMAN DESIGN (Original minimal architectural style) -->
+          <!-- SVG 1: HUMAN DESIGN -->
           <svg id="svg-hd" class="map-svg" viewBox="0 0 240 318" role="img" aria-label="Interactive Human Design Bodygraph">
             <g stroke="var(--svg-muted)" stroke-width="2.6" stroke-linecap="round" fill="none">
               <line x1="108" y1="42" x2="108" y2="62"/>
@@ -1185,7 +1372,7 @@
             <rect class="clickable-node" data-node="hd-spark" x="98" y="278" width="44" height="32" rx="5" fill="var(--svg-def-d)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2"/>
             <text x="120" y="297" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFF" pointer-events="none">Корень</text>
 
-            <!-- Gate Pill -->
+            <!-- Gate Pills -->
             <g class="clickable-node" data-node="hd-spark">
               <rect x="34" y="261" width="38" height="16" rx="8" fill="var(--svg-spark)"/>
               <text x="53" y="272" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF">32–54</text>
@@ -1196,7 +1383,7 @@
             </g>
           </svg>
 
-          <!-- SVG 2: DESTINY MATRIX (Original architectural octagram) -->
+          <!-- SVG 2: DESTINY MATRIX -->
           <svg id="svg-matrix" class="map-svg" viewBox="0 0 240 240" style="display:none" role="img" aria-label="Interactive Destiny Matrix">
             <rect x="52" y="52" width="136" height="136" fill="none" stroke="var(--svg-muted)" stroke-width="1.4"/>
             <rect x="52" y="52" width="136" height="136" transform="rotate(45 120 120)" fill="none" stroke="var(--line-strong)" stroke-width="1.4"/>
@@ -1204,7 +1391,6 @@
             <line x1="24" y1="120" x2="216" y2="120" stroke="var(--svg-muted)" stroke-width="1"/>
             <line x1="52" y1="52" x2="188" y2="188" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="3,3"/>
             <line x1="188" y1="52" x2="52" y2="188" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="3,3"/>
-            <!-- Nodes -->
             <g class="clickable-node selected-node" data-node="mx-core">
               <circle cx="120" cy="120" r="21" fill="var(--svg-def-c)" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
               <text x="120" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">7</text>
@@ -1232,18 +1418,15 @@
             <circle cx="120" cy="120" r="102" fill="none" stroke="var(--line-strong)" stroke-width="1.3"/>
             <circle cx="120" cy="120" r="82" fill="none" stroke="var(--svg-muted)" stroke-width="1.1"/>
             <circle cx="120" cy="120" r="56" fill="none" stroke="var(--svg-muted)" stroke-width="1"/>
-            <!-- 12 spokes -->
             <g stroke="var(--svg-muted)" stroke-width="0.9">
               <line x1="120" y1="18" x2="120" y2="38"/><line x1="120" y1="202" x2="120" y2="222"/>
               <line x1="18" y1="120" x2="38" y2="120"/><line x1="202" y1="120" x2="222" y2="120"/>
               <line x1="48" y1="48" x2="62" y2="62"/><line x1="178" y1="178" x2="192" y2="192"/>
               <line x1="192" y1="48" x2="178" y2="62"/><line x1="62" y1="178" x2="48" y2="192"/>
             </g>
-            <!-- Aspect chords -->
             <line class="clickable-node selected-node" data-node="as-trine" x1="76" y1="84" x2="168" y2="96" stroke="var(--svg-def-b)" stroke-width="2.6"/>
             <line class="clickable-node" data-node="as-square" x1="158" y1="158" x2="76" y2="84" stroke="var(--svg-def-a)" stroke-width="2.6" stroke-dasharray="4,3"/>
             <line class="clickable-node" data-node="as-trine" x1="168" y1="96" x2="120" y2="174" stroke="var(--svg-def-b)" stroke-width="1.8" opacity="0.7"/>
-            <!-- Planets -->
             <g class="clickable-node selected-node" data-node="as-sun">
               <circle cx="76" cy="84" r="11" fill="var(--svg-def-c)"/>
               <text x="76" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">☉</text>
@@ -1288,8 +1471,8 @@
             </div>
             <div class="score-box clickable-node" data-node="ea-jyotish">
               <div>
-                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)" data-i18n="jLabel">Джйотиш · Аштакута</div>
-                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="jSub">Нади 8/8 · Гана 6/6 · Майтри 5/5</div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)" data-i18n="jLabel">Джйотиш · Совместимость</div>
+                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="jSub">Химия 8/8 · Ценности 6/6 · Понимание 5/5</div>
                 <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
               </div>
               <div class="score-num">26<span style="font-size:13px;color:var(--ink-muted)">/36</span></div>
@@ -1297,37 +1480,41 @@
             <div class="score-box clickable-node" data-node="ea-num">
               <div>
                 <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)" data-i18n="nLabel">Нумерология · Психоматрица</div>
-                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="nSub">Число пути 7 + Число партнёра 7 · редкий резонанс</div>
+                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="nSub">Одинаковый склад ума (7 + 7) · редкое совпадение</div>
               </div>
               <div class="score-num" style="color:var(--accent)">7 / 7</div>
             </div>
           </div>
 
-          <div class="map-caption" style="font-size:11px">
-            <span data-i18n="timeCheck">Проверка времени: ±5 мин меняет профиль 2/5 → 3/5</span>
+          <div class="map-guide" id="mapGuide">
+            Закрашенные фигуры — ваши сильные опоры; линии между ними — точки притяжения или трения. Нажмите на любую, чтобы увидеть простой перевод.
           </div>
         </div>
 
-        <!-- RIGHT SIDE INSPECTOR -->
+        <!-- RIGHT SIDE INSPECTOR (BRIEFING + FULL PRO SPLIT) -->
         <div class="inspector">
           <div>
             <div class="insp-top">
-              <span class="tier-badge tier-pro" id="inspTier">Детальный разбор · Pro</span>
-              <span style="font-size:11.5px;color:var(--ink-muted)" id="inspCode">HD · Электромагнит</span>
+              <span class="tier-badge tier-pro" id="inspTier">Брифинг + Полный разбор</span>
+              <span style="font-size:11.5px;color:var(--ink-muted)" id="inspCode">HD · канал 32–54</span>
             </div>
-            <h3 class="insp-title" id="inspTitle">Канал 32–54 · Ось трансформации</h3>
-            <p class="insp-meta" id="inspMeta">Парные ворота на главных Солнцах пары (вероятность 1 из 64)</p>
-            <p class="insp-body" id="inspBody">
-              Редкая связка: один даёт амбицию и импульс запускать новые циклы (54), второй — тонкое чутьё, что из этого жизнеспособно и стоит довести до результата (32). Вместе вы ощутимо расширяете масштаб друг друга.
-            </p>
+            <h3 class="insp-title" id="inspTitle">Притяжение и общий масштаб</h3>
+            <p class="insp-meta" id="inspMeta">Точка сильного дополнения (встречается у 1 пары из 64)</p>
+
+            <div class="brief-box">
+              <div class="brief-lbl" data-i18n="briefLbl">Бесплатный брифинг · суть за 5 секунд</div>
+              <p class="brief-text" id="inspBrief">Один зажигает старт и амбиции, второй чувствует, что реально выстрелит и доводит до результата. Вдвоём вы заметно усиливаете масштаб друг друга.</p>
+            </div>
+
+            <div class="pro-lbl" data-i18n="proLbl">Глубина в полной карте · что с этим делать</div>
             <div class="insp-split">
               <div class="mini-note">
                 <b data-i18n="lblStrength">В ресурсе</b>
-                <span id="inspPlus">Сильная командная тяга: идеи не зависают, а обретают форму и деньги.</span>
+                <span id="inspPlus">Сильная командная тяга: идеи не зависают, а быстро превращаются в реальные дела и деньги.</span>
               </div>
               <div class="mini-note">
-                <b data-i18n="lblRisk">Точка внимания</b>
-                <span id="inspMinus">В усталости импульс одного может давить на ритм второго — важны паузы.</span>
+                <b data-i18n="lblRisk">Где искрит</b>
+                <span id="inspMinus">В усталости напор одного может давить на ритм второго — выручают честные паузы.</span>
               </div>
             </div>
           </div>
@@ -1353,12 +1540,12 @@
           <div class="synth-item">
             <strong data-i18n="pro1t">Глубокое родство умов и темпа</strong>
             <p data-i18n="pro1p">Общая потребность в смысле, тишине и честности — рядом не нужно притворяться и играть роли.</p>
-            <span class="sys-tag">HD 61–24 · Нумерология 7+7 · Джйотиш 5/5</span>
+            <span class="sys-tag" data-i18n="pro1tag">Совпали 3 системы · HD · Нумерология · Джйотиш</span>
           </div>
           <div class="synth-item">
             <strong data-i18n="pro2t">Притяжение и взаимное усиление</strong>
             <p data-i18n="pro2p">Сильный чувственный заряд и редкое дополнение: один зажигает старт, второй удерживает качество.</p>
-            <span class="sys-tag">HD 32–54 · Ба-Цзы 卯戌 · Нади 8/8</span>
+            <span class="sys-tag" data-i18n="pro2tag">Совпали 4 системы · HD · Ба-Цзы · Джйотиш · Астрология</span>
           </div>
         </div>
 
@@ -1367,12 +1554,12 @@
           <div class="synth-item">
             <strong data-i18n="con1t">Разная батарейка и риск перегруза</strong>
             <p data-i18n="con1p">Высокий темп партнёра заражает — без личного отдыха легко незаметно выгореть.</p>
-            <span class="sys-tag">HD 7/2 vs 2/7 · Ба-Цзы избыток Земли</span>
+            <span class="sys-tag" data-i18n="con1tag">Совпали 2 системы · Human Design · Ба-Цзы</span>
           </div>
           <div class="synth-item">
             <strong data-i18n="con2t">Острые углы в спорах</strong>
             <p data-i18n="con2p">Оба способны точно и резко резать словом либо молча закрываться при стрессе.</p>
-            <span class="sys-tag">HD Компромисс 19–49 · Два Металла · Квадрат Сатурна</span>
+            <span class="sys-tag" data-i18n="con2tag">Совпали 3 системы · HD · Ба-Цзы · Астрология</span>
           </div>
         </div>
       </div>
@@ -1400,7 +1587,7 @@
         <div class="booklet-mock">
           <div class="booklet-top">
             <span>ETERA · EDITION</span>
-            <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <polygon points="14,1.5 15.3,10.9 20.8,7.2 17.1,12.7 26.5,14 17.1,15.3 20.8,20.8 15.3,17.1 14,26.5 12.7,17.1 7.2,20.8 10.9,15.3 1.5,14 10.9,12.7 7.2,7.2 12.7,10.9" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
               <circle cx="14" cy="14" r="2" fill="var(--accent)"/>
             </svg>
@@ -1414,25 +1601,25 @@
       </div>
     </section>
 
-    <!-- PRICING -->
+    <!-- PRICING (777 ₽ / 999 ₽) -->
     <section class="section" id="pricing">
       <div class="sec-head">
         <div>
           <div class="sec-kicker" data-i18n="priceKicker">Прозрачный доступ</div>
           <h2 data-i18n="priceTitle">Без скрытых подписок — платите один раз</h2>
-          <p class="sec-sub" data-i18n="priceSub">Сначала посмотрите свои карты бесплатно. Оплачивайте только если захотите кликать детали и скачать полный разбор.</p>
+          <p class="sec-sub" data-i18n="priceSub">Сначала посмотрите общую картину и краткие брифинги бесплатно. Полная расшифровка открывается разовой оплатой.</p>
         </div>
       </div>
 
       <div class="price-grid">
         <div class="price-card">
           <div>
-            <div class="price-name"><span data-i18n="p1Name">Базовый</span></div>
-            <div class="price-val" data-i18n="p1Val">0 ₽ <small>/ навсегда</small></div>
+            <div class="price-name"><span data-i18n="p1Name">Пробный</span></div>
+            <div class="price-val" data-i18n="p1Val">0 ₽ <small>/ бесплатно</small></div>
             <ul class="price-list">
               <li data-i18n="p1f1">Расчёт и визуальные карты всех 6 систем</li>
-              <li data-i18n="p1f2">Базовый паспорт (Тип, Профиль, Большая тройка, Аркан)</li>
-              <li data-i18n="p1f3">Общий индекс совместимости пары + 3 главных тизера</li>
+              <li data-i18n="p1f2">Общая картина: много ли общего и дополняете ли вы друг друга</li>
+              <li data-i18n="p1f3">Краткий понятный брифинг по ключевым точкам без жаргона</li>
             </ul>
           </div>
           <a href="#top" class="btn btn-ghost btn-sm" data-i18n="p1Btn">Рассчитать бесплатно</a>
@@ -1441,10 +1628,10 @@
         <div class="price-card">
           <div>
             <div class="price-name"><span data-i18n="p2Name">Личная карта</span></div>
-            <div class="price-val" data-i18n="p2Val">690 ₽ <small>/ разово</small></div>
+            <div class="price-val" data-i18n="p2Val">777 ₽ <small>/ разово</small></div>
             <ul class="price-list">
-              <li data-i18n="p2f1">Клики по всем центрам, каналам, планетам, арканам и столпам</li>
-              <li data-i18n="p2f2">Сводный портрет: где сошлись все 6 систем</li>
+              <li data-i18n="p2f1">Полная расшифровка каждого элемента во всех 6 системах</li>
+              <li data-i18n="p2f2">Сводный портрет: где сошлись системы, сильные стороны и риски</li>
               <li data-i18n="p2f3">Красивый PDF-буклет + ключ доступа без регистрации</li>
             </ul>
           </div>
@@ -1454,17 +1641,17 @@
         <div class="price-card featured">
           <div>
             <div class="price-name">
-              <span data-i18n="p3Name">Пара + Подарок</span>
+              <span data-i18n="p3Name">Парная карта</span>
               <span class="hint-chip" data-i18n="p3Pop">Хит</span>
             </div>
-            <div class="price-val" data-i18n="p3Val">990 ₽ <small>/ разово</small></div>
+            <div class="price-val" data-i18n="p3Val">999 ₽ <small>/ разово</small></div>
             <ul class="price-list">
-              <li data-i18n="p3f1">Обе личные карты + все 6 систем совместимости</li>
-              <li data-i18n="p3f2">Кросс-синтез: 5 опор, 5 зон риска и 5 правил для пары</li>
+              <li data-i18n="p3f1">Обе личные карты + все 6 систем совместимости пары</li>
+              <li data-i18n="p3f2">Кросс-синтез: 5 опор, 5 точек трения и 5 правил для пары</li>
               <li data-i18n="p3f3">Подарочная ссылка-открытка + PDF + карточки для Stories</li>
             </ul>
           </div>
-          <a href="#top" class="btn btn-primary btn-sm" data-i18n="p3Btn">Собрать разбор пары</a>
+          <a href="#top" class="btn btn-primary btn-sm" data-i18n="p3Btn">Открыть парную карту</a>
         </div>
       </div>
     </section>
@@ -1508,23 +1695,25 @@
 
   const paletteNotes = {
     ru: {
-      alabaster: '01 Алебастр (рекомендую) — тёплая журнально-бумажная палитра и терракота: воздух, ясность и ноль «эзотерического» шума.',
-      sage: '02 Шалфей и Лён — спокойный скандинавский баланс, мягкая зелень и ощущение психологической опоры.',
-      obsidian: '03 Обсидиан и Шёлк — сдержанная тёмная тема с тёплым шампанским акцентом (без неонового фиолетового космоса).',
-      quartz: '04 Кварц и Роза — тёплая тактильная подарочная палитра, ближе к романтике и теме совместимости.'
+      alabaster: '01 Алебастр — тёплая бумажно-журнальная палитра и терракота: воздух, ясность и спокойствие.',
+      sage: '02 Шалфей и Лён — спокойный скандинавский баланс, мягкая зелень и ощущение опоры.',
+      obsidian: '03 Обсидиан и Шёлк — сияющий чёрный с тёплым шампанским акцентом и тихой глубиной.',
+      quartz: '04 Кварц и Роза — тёплая тактильная подарочная палитра, ближе к теме романтики и пары.',
+      ultraviolet: '05 Ультрафиолет — бриллиантовый космос с гранями, бликами, фиолетовыми волнами и чёткими чёрными обсидиановыми контурами.'
     },
     en: {
-      alabaster: '01 Alabaster (recommended) — warm editorial paper palette with terracotta accents: airy, clear, zero esoteric clichés.',
-      sage: '02 Sage & Linen — calm Nordic balance with muted botanical tones and grounded clarity.',
-      obsidian: '03 Obsidian & Silk — quiet evening dark theme with warm champagne gold (no neon purple space tropes).',
-      quartz: '04 Quartz & Rose — tactile gift-oriented editorial tone leaning into romance and compatibility.'
+      alabaster: '01 Alabaster — warm editorial paper palette with terracotta accents: airy, calm, crystal clear.',
+      sage: '02 Sage & Linen — grounded Nordic balance with muted botanical tones.',
+      obsidian: '03 Obsidian & Silk — lustrous black obsidian with warm champagne accents.',
+      quartz: '04 Quartz & Rose — tactile gift-oriented palette leaning into romance and compatibility.',
+      ultraviolet: '05 Ultraviolet — faceted diamond cosmos with violet waves, specular glints, and sharp black obsidian contours.'
     }
   };
 
   const i18n = {
     ru: {
       labTitle: 'Концепт визуала',
-      palAlabaster: '01 Алебастр', palSage: '02 Шалфей', palObsidian: '03 Обсидиан', palQuartz: '04 Кварц',
+      palAlabaster: '01 Алебастр', palSage: '02 Шалфей', palObsidian: '03 Обсидиан', palQuartz: '04 Кварц', palUltraviolet: '05 Ультрафиолет',
       navMaps: '6 систем', navPair: 'Совместимость', navGift: 'В подарок', navPrice: 'Тарифы', navCta: 'Открыть демо',
       heroBadge: '6 систем самопознания · без регистрации',
       heroTitle: 'Открывай свои грани — на понятном языке.',
@@ -1535,21 +1724,31 @@
       personA: 'Первая карта', personB: 'Вторая карта (партнёр)', noNameReq: 'имя по желанию',
       lblDate: 'Дата рождения', lblTime: 'Время', lblCity: 'Город рождения', lblUnknown: 'Не знаю точное время рождения',
       calcBtn: 'Показать базовую карту бесплатно', calcNote: 'Базовые карты всех 6 систем — бесплатно и без регистрации.',
-      demoKicker: 'Интерактивный разбор', demoTitle: 'Нажимайте на элементы карты — без заумных формул',
-      demoSub: 'Базовая структура открыта сразу. Детальный разбор каждого центра, канала, аспекта и точки трения пары раскрывается по клику.',
+      demoKicker: 'От общего к деталям · понятно даже с нуля',
+      demoTitle: 'Сначала суть простыми словами, затем клики по карте',
+      demoSub: 'Не нужно разбираться в цифрах и терминах: сначала вы видите общую картину пары — много ли общего и дополняете ли вы друг друга, а затем по клику открываете краткий брифинг или глубокий разбор.',
+      ov1k: '1 · Сколько общего', ov1v: 'Много искры (5 из 5)', ov1s: 'Сильное взаимное притяжение — рядом не бывает скучно, но нужен воздух.',
+      ov2k: '2 · Дополняете ли друг друга', ov2v: 'Да, очень сильно (8 из 9)', ov2s: 'Один даёт опору и энергию, второй — тонкое чутьё и эмоциональную глубину.',
+      ov3k: '3 · Как сопрягаетесь', ov3v: 'Ярко, с 2 зонами трения', ov3s: 'Это не «тихий автопилот» — честные правила на берегу решают 80% споров.',
       tabHD: 'Human Design', tabMatrix: 'Матрица Судьбы', tabAstro: 'Западная астрология', tabEast: 'Ба-Цзы · Джйотиш · Числа',
-      clickHint: 'Кликабельно', timeCheck: 'Проверка времени: ±5 мин меняет профиль 2/5 → 3/5',
-      lblStrength: 'В ресурсе', lblRisk: 'Точка внимания',
+      clickHint: 'Нажмите на элемент',
+      briefLbl: 'Бесплатный брифинг · суть за 5 секунд',
+      proLbl: 'Глубина в полной карте · что с этим делать',
+      lblStrength: 'В ресурсе', lblRisk: 'Где искрит',
       pYear: 'Год', pMonth: 'Месяц', pDay: 'День · Я', pHour: 'Час',
-      jLabel: 'Джйотиш · Аштакута', jSub: 'Нади 8/8 · Гана 6/6 · Майтри 5/5',
-      nLabel: 'Нумерология · Психоматрица', nSub: 'Число пути 7 + Число партнёра 7 · редкий резонанс',
+      jLabel: 'Джйотиш · Совместимость', jSub: 'Химия 8/8 · Ценности 6/6 · Понимание 5/5',
+      nLabel: 'Нумерология · Психоматрица', nSub: 'Одинаковый склад ума (7 + 7) · редкое совпадение',
       synKicker: 'Главное отличие Etera', synTitle: 'Не один расчёт, а перекрёстная проверка шести систем',
       synSub: 'Одной системе легко не поверить. Но когда 4–6 независимых традиций указывают на одну и ту же черту или точку трения — картина становится предельно честной.',
       synProsHead: 'Где системы сошлись в опорах', synConsHead: 'Где важна осознанность (честно)',
       pro1t: 'Глубокое родство умов и темпа', pro1p: 'Общая потребность в смысле, тишине и честности — рядом не нужно притворяться и играть роли.',
+      pro1tag: 'Совпали 3 системы · HD · Нумерология · Джйотиш',
       pro2t: 'Притяжение и взаимное усиление', pro2p: 'Сильный чувственный заряд и редкое дополнение: один зажигает старт, второй удерживает качество.',
+      pro2tag: 'Совпали 4 системы · HD · Ба-Цзы · Джйотиш · Астрология',
       con1t: 'Разная батарейка и риск перегруза', con1p: 'Высокий темп партнёра заражает — без личного отдыха легко незаметно выгореть.',
+      con1tag: 'Совпали 2 системы · Human Design · Ба-Цзы',
       con2t: 'Острые углы в спорах', con2p: 'Оба способны точно и резко резать словом либо молча закрываться при стрессе.',
+      con2tag: 'Совпали 3 системы · HD · Ба-Цзы · Астрология',
       lockTitle: '5 практических правил для вашей пары + разбор по сферам',
       lockSub: 'Как договариваться в конфликте, распределять быт и беречь энергию друг друга — открывается в полной карте пары.',
       lockBtn: 'Посмотреть тарифы',
@@ -1557,10 +1756,10 @@
       giftSub: 'Соберите карту о близком человеке или о вашей паре и отправьте красивой персональной страницей по закрытой ссылке. Плюс аккуратный PDF-буклет и вертикальные карточки для Telegram и Stories.',
       giftCta: 'Попробовать режим подарка', bookTitle: 'Персональная карта & совместимость пары', bookMeta1: 'Интерактивная ссылка + PDF',
       priceKicker: 'Прозрачный доступ', priceTitle: 'Без скрытых подписок — платите один раз',
-      priceSub: 'Сначала посмотрите свои карты бесплатно. Оплачивайте только если захотите кликать детали и скачать полный разбор.',
-      p1Name: 'Базовый', p1Val: '0 ₽ <small>/ навсегда</small>', p1f1: 'Расчёт и визуальные карты всех 6 систем', p1f2: 'Базовый паспорт (Тип, Профиль, Большая тройка, Аркан)', p1f3: 'Общий индекс совместимости пары + 3 главных тизера', p1Btn: 'Рассчитать бесплатно',
-      p2Name: 'Личная карта', p2Val: '690 ₽ <small>/ разово</small>', p2f1: 'Клики по всем центрам, каналам, планетам, арканам и столпам', p2f2: 'Сводный портрет: где сошлись все 6 систем', p2f3: 'Красивый PDF-буклет + ключ доступа без регистрации', p2Btn: 'Открыть личную карту',
-      p3Name: 'Пара + Подарок', p3Pop: 'Хит', p3Val: '990 ₽ <small>/ разово</small>', p3f1: 'Обе личные карты + все 6 систем совместимости', p3f2: 'Кросс-синтез: 5 опор, 5 зон риска и 5 правил для пары', p3f3: 'Подарочная ссылка-открытка + PDF + карточки для Stories', p3Btn: 'Собрать разбор пары',
+      priceSub: 'Сначала посмотрите общую картину и краткие брифинги бесплатно. Полная расшифровка открывается разовой оплатой.',
+      p1Name: 'Пробный', p1Val: '0 ₽ <small>/ бесплатно</small>', p1f1: 'Расчёт и визуальные карты всех 6 систем', p1f2: 'Общая картина: много ли общего и дополняете ли вы друг друга', p1f3: 'Краткий понятный брифинг по ключевым точкам без жаргона', p1Btn: 'Рассчитать бесплатно',
+      p2Name: 'Личная карта', p2Val: '777 ₽ <small>/ разово</small>', p2f1: 'Полная расшифровка каждого элемента во всех 6 системах', p2f2: 'Сводный портрет: где сошлись системы, сильные стороны и риски', p2f3: 'Красивый PDF-буклет + ключ доступа без регистрации', p2Btn: 'Открыть личную карту',
+      p3Name: 'Парная карта', p3Pop: 'Хит', p3Val: '999 ₽ <small>/ разово</small>', p3f1: 'Обе личные карты + все 6 систем совместимости пары', p3f2: 'Кросс-синтез: 5 опор, 5 точек трения и 5 правил для пары', p3f3: 'Подарочная ссылка-открытка + PDF + карточки для Stories', p3Btn: 'Открыть парную карту',
       tr1t: 'Приватность по умолчанию', tr1p: 'Не требуем почту, телефон или паспорт. Ваши карты хранятся локально у вас в браузере, а доступ к покупкам работает по анонимному ключу.',
       tr2t: 'Математика, а не генератор фраз', tr2p: 'Положения планет считаются на эфемеридах точности NASA JPL DE440 с исторической базой часовых поясов и предупреждением о пограничном времени.',
       tr3t: 'Честный тон без фатализма', tr3p: 'Карты не выносят приговоров — это удобный инструмент саморефлексии и живого разговора с собой или партнёром.',
@@ -1569,7 +1768,7 @@
     },
     en: {
       labTitle: 'Visual Concept',
-      palAlabaster: '01 Alabaster', palSage: '02 Sage', palObsidian: '03 Obsidian', palQuartz: '04 Quartz',
+      palAlabaster: '01 Alabaster', palSage: '02 Sage', palObsidian: '03 Obsidian', palQuartz: '04 Quartz', palUltraviolet: '05 Ultraviolet',
       navMaps: '6 Systems', navPair: 'Compatibility', navGift: 'Gift Mode', navPrice: 'Pricing', navCta: 'Try Demo',
       heroBadge: '6 self-discovery frameworks · no signup',
       heroTitle: 'Reveal every facet—in clear human language.',
@@ -1579,22 +1778,32 @@
       giftHint: 'Generate a private interactive gift page and print-ready PDF booklet—thoughtful for a date, anniversary, or close friend.',
       personA: 'First Chart', personB: 'Second Chart (Partner)', noNameReq: 'name optional',
       lblDate: 'Birth Date', lblTime: 'Time', lblCity: 'Birth City', lblUnknown: 'I don’t know the exact birth time',
-      calcBtn: 'View Free Base Chart', calcNote: 'Base visuals across all 6 frameworks are free, with no account.',
-      demoKicker: 'Interactive Reading', demoTitle: 'Tap any element on the chart—zero jargon',
-      demoSub: 'Your core geometry is free to explore. Click any center, channel, planet, arcana, or friction point to reveal practical depth.',
+      calcBtn: 'View Free Base Chart', calcNote: 'Base visuals and concise briefings across all 6 frameworks are free.',
+      demoKicker: 'Big picture first · zero jargon',
+      demoTitle: 'Clear plain-language summary first, then tap to explore',
+      demoSub: 'No need to decode mysterious numbers. Start with the honest overview—how much you share and how you complement each other—then tap any node for a quick briefing or full deep dive.',
+      ov1k: '1 · Common Ground', ov1v: 'High Spark (5 of 5)', ov1s: 'Strong natural magnetism—never boring, though personal space matters.',
+      ov2k: '2 · Complementarity', ov2v: 'Deep Balance (8 of 9)', ov2s: 'One brings grounded energy and momentum; the other brings emotional nuance and intuition.',
+      ov3k: '3 · Day-to-Day Fit', ov3v: 'Intense, 2 Friction Zones', ov3s: 'Not effortless autopilot—clear agreements upfront solve 80% of conflicts.',
       tabHD: 'Human Design', tabMatrix: 'Destiny Matrix', tabAstro: 'Western Astrology', tabEast: 'BaZi · Jyotish · Numbers',
-      clickHint: 'Interactive', timeCheck: 'Sensitivity check: ±5 min shifts profile 2/5 → 3/5',
-      lblStrength: 'At Its Best', lblRisk: 'Watch Out For',
+      clickHint: 'Tap any element',
+      briefLbl: 'Free Briefing · 5-second takeaway',
+      proLbl: 'Full Map Depth · practical guidance',
+      lblStrength: 'At Its Best', lblRisk: 'Where Sparks Fly',
       pYear: 'Year', pMonth: 'Month', pDay: 'Day · Self', pHour: 'Hour',
-      jLabel: 'Jyotish · Ashtakoota', jSub: 'Nadi 8/8 · Gana 6/6 · Maitri 5/5',
-      nLabel: 'Numerology · Psychomatrix', nSub: 'Life Path 7 + Partner 7 · rare mental resonance',
+      jLabel: 'Jyotish · Compatibility', jSub: 'Chemistry 8/8 · Values 6/6 · Mind 5/5',
+      nLabel: 'Numerology · Psychomatrix', nSub: 'Matching mindset (7 + 7) · rare resonance',
       synKicker: 'Why Etera Is Different', synTitle: 'Cross-verified across six independent traditions',
       synSub: 'One chart is easy to second-guess. When 4 to 6 unrelated systems highlight the exact same strength or tension, you get real clarity.',
       synProsHead: 'Where systems align on strengths', synConsHead: 'Where awareness matters (honestly)',
       pro1t: 'Shared depth and mental wavelength', pro1p: 'Mutual respect for honesty, meaning, and quiet space—no need to perform.',
+      pro1tag: '3 systems agree · HD · Numerology · Jyotish',
       pro2t: 'Magnetic spark and role complementarity', pro2p: 'Strong chemistry paired with a rare balance: one initiates momentum, the other refines quality.',
+      pro2tag: '4 systems agree · HD · BaZi · Jyotish · Astrology',
       con1t: 'Different energy batteries', con1p: 'Matching a faster partner’s pace without solo recovery can quietly trigger burnout.',
+      con1tag: '2 systems agree · Human Design · BaZi',
       con2t: 'Sharp edges during conflict', con2p: 'Both can cut sharply with logic or retreat into silence under stress.',
+      con2tag: '3 systems agree · HD · BaZi · Astrology',
       lockTitle: '5 practical relationship rules + life-area breakdown',
       lockSub: 'How to navigate tension, routines, and personal space together—unlocked in the full couple report.',
       lockBtn: 'See Pricing',
@@ -1602,10 +1811,10 @@
       giftSub: 'Create a personal or couple map and share it as an interactive keepsake link—complete with a clean PDF booklet and 9:16 story cards.',
       giftCta: 'Try Gift Mode', bookTitle: 'Personal Facets & Couple Compatibility', bookMeta1: 'Interactive link + PDF',
       priceKicker: 'Simple Access', priceTitle: 'No sneaky subscriptions—pay once',
-      priceSub: 'Explore your visual maps for free first. Unlock deep click-to-read breakdowns only if it resonates.',
-      p1Name: 'Core', p1Val: '$0 <small>/ forever</small>', p1f1: 'Precision charts across all 6 systems', p1f2: 'Base passport (Type, Profile, Big Three, Core Arcana)', p1f3: 'Overall couple score + 3 high-signal teasers', p1Btn: 'Calculate Free',
-      p2Name: 'Solo Deep Dive', p2Val: '$9 <small>/ one-time</small>', p2f1: 'Interactive click readings for every gate, planet, arcana & pillar', p2f2: 'Cross-system synthesis of your core traits', p2f3: 'Clean PDF booklet + anonymous Access Pass', p2Btn: 'Unlock Solo Map',
-      p3Name: 'Couple + Gift', p3Pop: 'Popular', p3Val: '$14 <small>/ one-time</small>', p3f1: 'Both solo maps + all 6 compatibility layers', p3f2: 'Synthesis: 5 anchors, 5 friction points & 5 couple rules', p3f3: 'Private gift page + PDF booklet + share cards', p3Btn: 'Unlock Couple Map',
+      priceSub: 'Explore your overview and concise briefings for free first. Unlock deep click-to-read readings with a one-time pass.',
+      p1Name: 'Preview', p1Val: '$0 <small>/ free</small>', p1f1: 'Precision charts across all 6 systems', p1f2: 'Plain-language overview: common ground, balance & tension', p1f3: 'Short human-language briefings on key highlights', p1Btn: 'Calculate Free',
+      p2Name: 'Solo Map', p2Val: '$7.77 <small>/ one-time</small>', p2f1: 'Full deep-dive readings for every node across all 6 systems', p2f2: 'Cross-system synthesis of your strengths and blind spots', p2f3: 'Print-ready PDF booklet + anonymous Access Pass', p2Btn: 'Unlock Solo Map',
+      p3Name: 'Couple Map', p3Pop: 'Popular', p3Val: '$9.99 <small>/ one-time</small>', p3f1: 'Both solo maps + all 6 compatibility layers', p3f2: 'Synthesis: 5 anchors, 5 friction points & 5 couple rules', p3f3: 'Private gift page + PDF booklet + story cards', p3Btn: 'Unlock Couple Map',
       tr1t: 'Private by architecture', tr1p: 'No email or profile wall. Saved charts live locally in your browser; purchases unlock with an anonymous Access Pass.',
       tr2t: 'Real math, not generic horoscopes', tr2p: 'Computed with NASA JPL DE440-grade ephemeris, historical DST timezones, and boundary-time warnings.',
       tr3t: 'Grounded, human tone', tr3p: 'Charts are a mirror for self-reflection and honest conversation—never rigid destiny or fear-mongering.',
@@ -1616,166 +1825,192 @@
 
   const nodesData = {
     hd: {
-      label: { ru: 'Human Design · Композит пары (8–1)', en: 'Human Design · Composite (8–1)' },
+      label: { ru: 'Human Design · Карта пары', en: 'Human Design · Couple Map' },
+      guide: {
+        ru: 'Закрашенные фигуры — ваши сильные опоры; линии между ними — точки притяжения или трения. Нажмите на любую, чтобы увидеть простой перевод.',
+        en: 'Shaded shapes are stable strengths; lines show where you spark or rub against each other. Tap any element for a plain-language readout.'
+      },
       items: {
         'hd-spark': {
-          chip: { ru: '⚡ 32–54 Искра', en: '⚡ 32–54 Spark' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'HD · Электромагнит', en: 'HD · Electromagnetic' },
-          title: { ru: 'Канал 32–54 · Ось трансформации', en: 'Channel 32–54 · Axis of Ambition' },
-          meta: { ru: 'Парные ворота на главных Солнцах пары (шанс 1 из 64)', en: 'Paired Sun gates across both charts (1 in 64)' },
-          body: { ru: 'Один даёт импульс роста и азарт старта (54), второй — чутьё, что из этого жизнеспособно и стоит довести до результата (32). Вместе вы ощутимо расширяете масштаб друг друга.', en: 'One sparks drive and ambitious beginnings (54), while the other senses what will last and sees cycles through (32). Together you expand each other’s reach.' },
-          plus: { ru: 'Сильная командная тяга: идеи не зависают, а обретают форму и деньги.', en: 'Real co-creation momentum: ideas turn into tangible outcomes.' },
-          minus: { ru: 'В усталости напор одного может давить на ритм второго — важны паузы.', en: 'Under stress, pushing too hard creates friction—pacing matters.' }
+          chip: { ru: '⚡ Притяжение (32–54)', en: '⚡ Magnetism (32–54)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Human Design · канал 32–54', en: 'Human Design · Channel 32–54' },
+          title: { ru: 'Притяжение и общий масштаб', en: 'Shared Drive & Big-Picture Spark' },
+          meta: { ru: 'Редкое дополнение на главных опорах пары (1 из 64)', en: 'Rare core complementarity (1 in 64 couples)' },
+          brief: { ru: 'Один зажигает старт и амбиции, второй чувствует, что реально выстрелит, и доводит до результата. Вдвоём вы заметно усиливаете масштаб друг друга.', en: 'One brings ambition and fresh momentum; the other senses what lasts and sees cycles through. Together you amplify each other’s reach.' },
+          plus: { ru: 'Сильная командная тяга: идеи не зависают, а быстро превращаются в реальные дела и деньги.', en: 'Real co-creation momentum: ideas turn into tangible results.' },
+          minus: { ru: 'В усталости напор одного может давить на ритм второго — выручают честные паузы.', en: 'Under stress, pushing too hard creates friction—pacing matters.' }
         },
         'hd-emo': {
-          chip: { ru: 'Компромисс 19–49', en: 'Compromise 19–49' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'HD · Точка трения', en: 'HD · Friction Point' },
-          title: { ru: 'Канал 19–49 · Правила близости', en: 'Channel 19–49 · Terms of Intimacy' },
-          meta: { ru: 'Эмоциональный центр · компромиссный канал', en: 'Solar Plexus · compromise channel' },
-          body: { ru: 'У одного партнёра канал целиком, у второго — только половина. Эмоциональный тон и правила близости чаще задаёт владелец канала; второму важно не замалчивать свои границы ради мира.', en: 'One partner holds the full channel while the other holds one gate. Emotional tone naturally tilts one way—speaking boundaries openly prevents silent resentment.' },
-          plus: { ru: 'Глубокая чуткость, тепло и умение заботиться о «своих».', en: 'Deep emotional sensitivity, warmth, and loyalty.' },
-          minus: { ru: 'Накопленное терпение может внезапно смениться резким холодом.', en: 'Swallowing discomfort can turn into abrupt withdrawal.' }
+          chip: { ru: 'Трение в близости (19–49)', en: 'Intimacy Friction (19–49)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Human Design · компромисс 19–49', en: 'Human Design · Compromise 19–49' },
+          title: { ru: 'Правила близости и границ', en: 'Emotional Rules & Boundaries' },
+          meta: { ru: 'Зона компромисса · где важно проговаривать ожидания', en: 'Compromise zone · speak boundaries clearly' },
+          brief: { ru: 'Эмоциональную погоду и правила близости здесь естественнее задаёт один партнёр. Второму важно не терпеть молча ради мира, а спокойно обозначать свои границы.', en: 'One partner naturally sets the emotional weather. The other must voice boundaries early instead of swallowing discomfort.' },
+          plus: { ru: 'Глубокая чуткость, тепло и искренняя забота о «своих».', en: 'Deep emotional sensitivity, warmth, and loyalty.' },
+          minus: { ru: 'Накопленное терпение может внезапно смениться резким холодом.', en: 'Silent patience can suddenly flip into abrupt withdrawal.' }
         },
         'hd-throat': {
-          chip: { ru: 'Открытое Горло', en: 'Open Throat' },
+          chip: { ru: 'Как вы говорите (Горло)', en: 'Communication (Throat)' },
           tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
-          code: { ru: 'HD · Единственное «окно»', en: 'HD · Only Open Center' },
-          title: { ru: 'Открытое Горло в композите', en: 'Undefined Throat in Composite' },
-          meta: { ru: 'Связь 8–1: 8 центров закрыты, 1 открыт', en: '8–1 connection: 8 defined, 1 open' },
-          body: { ru: 'Вдвоём вам не нужно заполнять тишину болтовнёй — рядом много энергии, но важные вещи стоит проговаривать вслух, а не ждать, что партнёр «сам догадается».', en: 'Silence feels natural together, yet unspoken assumptions build quickly—clear, direct words unlock the whole bond.' },
-          plus: { ru: 'Комфортная тишина и отсутствие поверхностной суеты.', en: 'Effortless silence without forced small talk.' },
-          minus: { ru: 'Риск невысказанных ожиданий в ключевых вопросах.', en: 'Risk of leaving important agreements unsaid.' }
+          code: { ru: 'Human Design · открытый центр', en: 'Human Design · Open Throat' },
+          title: { ru: 'Комфортная тишина и риск недосказанности', en: 'Easy Silence, Explicit Agreements' },
+          meta: { ru: 'Единственная открытая зона на двоих (связь 8–1)', en: 'Only open zone between you (8–1 connection)' },
+          brief: { ru: 'Вам легко молчать вдвоём без неловкости, но ключевые ожидания лучше проговаривать вслух — не ждать, что партнёр «сам догадается».', en: 'Silence feels effortless together, yet unspoken expectations build fast—direct words keep everything light.' },
+          plus: { ru: 'Отсутствие пустой суеты и настоящее ощущение «своего» человека.', en: 'Calm presence without forced small talk.' },
+          minus: { ru: 'Обиды из-за невысказанных вслух договорённостей.', en: 'Friction when assumptions go unspoken.' }
         },
         'hd-mind': {
-          chip: { ru: 'Канал 64–47', en: 'Channel 64–47' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'HD · Абстрактный ум', en: 'HD · Abstract Mind' },
-          title: { ru: 'Канал 64–47 · Озарение из хаоса', en: 'Channel 64–47 · Synthesis From Chaos' },
-          meta: { ru: 'Теменной → Аджна · ассоциативное мышление', en: 'Head → Ajna · associative processing' },
-          body: { ru: 'Мозг собирает разрозненные образы в фоне и выдаёт цельное решение неожиданно — на прогулке или за рулём. Дожимать ответ силой бесполезно: лучше переключиться.', en: 'Your mind connects scattered impressions in the background and delivers sudden clarity once you stop forcing an answer.' },
+          chip: { ru: 'Как работает ум (64–47)', en: 'Mind Style (64–47)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Human Design · канал 64–47', en: 'Human Design · Channel 64–47' },
+          title: { ru: 'Озарения из хаоса, а не по расписанию', en: 'Clarity Through Background Synthesis' },
+          meta: { ru: 'Ассоциативное мышление · важный нюанс для споров', en: 'Associative processing · key for discussions' },
+          brief: { ru: 'Голова собирает обрывки фактов в фоне и выдаёт готовый ответ неожиданно — на прогулке или за рулём. В споре важно не давить, а дать договорить.', en: 'Your mind connects scattered impressions quietly and clicks into clarity once you stop forcing an answer.' },
           plus: { ru: 'Нестандартные ходы и умение видеть суть сложных систем.', en: 'Original synthesis and sharp pattern recognition.' },
-          minus: { ru: 'Ментальная тревога «нужно понять всё прямо сейчас».', en: 'Mental pressure to solve everything immediately.' }
+          minus: { ru: 'Ментальная тревога «нужно понять всё прямо сейчас».', en: 'Pressure to figure everything out immediately.' }
         }
       }
     },
     matrix: {
-      label: { ru: 'Матрица Судьбы · 22 Аркана', en: 'Destiny Matrix · 22 Arcana' },
+      label: { ru: 'Матрица Судьбы · Ключевые энергии', en: 'Destiny Matrix · Core Energies' },
+      guide: {
+        ru: 'Круги на схеме — главные сферы жизни: характер, отношения, деньги и повторяющиеся уроки. Работает даже без точного времени рождения.',
+        en: 'Each circle maps a core life area: personality, love, money, and growth edges. Works accurately even without exact birth time.'
+      },
       items: {
         'mx-core': {
-          chip: { ru: 'Центр · 7 Аркан', en: 'Core · Arcana 7' },
+          chip: { ru: 'Характер (7)', en: 'Core Self (7)' },
           tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
-          code: { ru: 'Матрица · Зона комфорта', en: 'Matrix · Core Zone' },
-          title: { ru: '7 Аркан · Вектор и движение', en: 'Arcana 7 · Momentum & Direction' },
-          meta: { ru: 'Центральная энергия личности (работает даже без времени рождения)', en: 'Central personality energy (works without exact birth time)' },
-          body: { ru: 'Внутренний двигатель включается, когда перед вами есть ясная цель и ощущение движения. Застой и рутина без горизонта мгновенно гасят ресурс.', en: 'Your drive switches on when you have a clear target and forward motion. Stagnation drains you faster than hard work.' },
-          plus: { ru: 'Лидерство, смелость прокладывать свой маршрут, скорость.', en: 'Initiative, courage to chart your own path, momentum.' },
-          minus: { ru: 'Воинственность из усталости и распыление на 5 целей сразу.', en: 'Forcing outcomes or splitting focus across five tracks.' }
+          code: { ru: 'Матрица · центр · 7 энергия', en: 'Matrix · Core · Energy 7' },
+          title: { ru: 'Энергия движения и ясной цели', en: 'Momentum & Clear Direction' },
+          meta: { ru: 'Точка, из которой вы чувствуете себя на своём месте', en: 'Where you naturally feel aligned' },
+          brief: { ru: 'Вы оживаете, когда перед вами есть живой маршрут и движение вперёд. Застой и рутина без горизонта выматывают быстрее любой сложной работы.', en: 'You come alive when moving toward a real horizon. Stagnation drains you faster than intense work.' },
+          plus: { ru: 'Лидерство, смелость прокладывать свой путь, быстрая сборка.', en: 'Initiative, courage to chart your own course, speed.' },
+          minus: { ru: 'Распыление на 5 целей сразу и резкость из усталости.', en: 'Splitting focus across five tracks or pushing from burnout.' }
         },
         'mx-love': {
-          chip: { ru: 'Любовь · 6 Аркан', en: 'Love · Arcana 6' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Матрица · Линия отношений', en: 'Matrix · Relationship Line' },
-          title: { ru: '6 Аркан · Выбор сердцем', en: 'Arcana 6 · Conscious Choice' },
-          meta: { ru: 'Точка входа в зрелое партнёрство', en: 'Key to mature partnership' },
-          body: { ru: 'Отношения держатся на искреннем выборе и эстетике контакта, а не на долге. Главный урок — видеть живого человека, а не идеальный образ в голове.', en: 'Relationships thrive on genuine choice and warmth—not obligation. The growth edge is loving the real person rather than a projection.' },
-          plus: { ru: 'Теплота, вкус к красивым моментам, глубокое принятие.', en: 'Warmth, shared beauty, heartfelt loyalty.' },
-          minus: { ru: 'Качели сомнений и завышенная планка к идеалу.', en: 'Second-guessing and perfectionist expectations.' }
+          chip: { ru: 'Отношения (6)', en: 'Love Line (6)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Матрица · линия отношений · 6', en: 'Matrix · Relationships · 6' },
+          title: { ru: 'Выбор сердцем без идеальных масок', en: 'Warmth & Conscious Choice' },
+          meta: { ru: 'Как раскрывается близость в паре', en: 'What makes partnership thrive' },
+          brief: { ru: 'Отношения держатся на искреннем выборе и живом тепле, а не на чувстве долга. Важно видеть рядом реального человека, а не картинку из головы.', en: 'Love flourishes through genuine choice and warmth—not obligation. Love the real person, not a projection.' },
+          plus: { ru: 'Теплота, эстетика в быту, верность и глубокое принятие.', en: 'Warmth, shared beauty, heartfelt loyalty.' },
+          minus: { ru: 'Сомнения «а точно ли идеально?» и завышенная планка.', en: 'Second-guessing and perfectionist expectations.' }
         },
         'mx-money': {
-          chip: { ru: 'Финансы · 10 Аркан', en: 'Money · Arcana 10' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Матрица · Канал финансов', en: 'Matrix · Abundance Line' },
-          title: { ru: '10 Аркан · Доход через поток и команду', en: 'Arcana 10 · Flow & Leverage' },
-          meta: { ru: 'Как деньги приходят легче всего', en: 'Natural wealth mechanics' },
-          body: { ru: 'Деньги приходят через гибкие проекты, нужных людей и смелые окна возможностей — тяжёлый однообразный труд «из-под палки» даёт минимальную отдачу.', en: 'Income scales through smart timing, partnerships, and leverage—rigid grinding produces the smallest return.' },
-          plus: { ru: 'Чутьё на удачный момент и лёгкий масштаб через людей.', en: 'Sharp timing and effortless leverage via trusted allies.' },
-          minus: { ru: 'Страх перемен и застревание в нелюбимой рутине.', en: 'Staying stuck in draining routines out of inertia.' }
+          chip: { ru: 'Финансы (10)', en: 'Money Flow (10)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Матрица · линия финансов · 10', en: 'Matrix · Abundance · 10' },
+          title: { ru: 'Доход через поток и нужных людей', en: 'Income Through Timing & Allies' },
+          meta: { ru: 'Где деньги приходят легче всего', en: 'Natural leverage mechanics' },
+          brief: { ru: 'Деньги приходят через гибкие проекты, доверие и вовремя пойманные возможности — тяжёлая однообразная пахота «из-под палки» даёт минимальный выхлоп.', en: 'Income scales via smart timing, partnerships, and leverage rather than rigid grinding.' },
+          plus: { ru: 'Чутьё на удачный момент и лёгкий масштаб через команду.', en: 'Sharp timing and effortless leverage via trusted allies.' },
+          minus: { ru: 'Застревание в нелюбимой рутине из страха перемен.', en: 'Staying stuck in draining routines out of inertia.' }
         },
         'mx-karma': {
-          chip: { ru: 'Хвост · 16 Аркан', en: 'Tail · Arcana 16' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Матрица · Кармическая задача', en: 'Matrix · Growth Edge' },
-          title: { ru: '16 Аркан · Обновление без разрушения', en: 'Arcana 16 · Rebuild Without Burning' },
-          meta: { ru: 'Повторяющийся сценарий перестройки', en: 'Recurring transformation pattern' },
-          body: { ru: 'Когда старая конструкция тесна, вы склонны дожидаться кризиса, чтобы снести всё разом. Зрелый путь — менять формат осознанно, не доводя до взрыва.', en: 'When a chapter outgrows you, waiting until a crisis forces a reset is the trap. Conscious redesign beats sudden rupture.' },
-          plus: { ru: 'Редкая стойкость и способность собирать жизнь на новом уровне.', en: 'Resilience and ability to rebuild stronger than before.' },
-          minus: { ru: 'Резкие обрывы и эмоциональные «пожары» при затянутом терпении.', en: 'Abrupt burnouts after tolerating misalignment too long.' }
+          chip: { ru: 'Точка роста (16)', en: 'Growth Edge (16)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Матрица · урок · 16 энергия', en: 'Matrix · Growth · 16' },
+          title: { ru: 'Обновлять жизнь до кризиса', en: 'Redesign Before Burnout' },
+          meta: { ru: 'Повторяющийся жизненный сценарий', en: 'Recurring transformation pattern' },
+          brief: { ru: 'Когда старый формат стал тесным, тянет терпеть до взрыва и сносить всё разом. Зрелый путь — спокойно перестраивать правила раньше, чем закипит.', en: 'Don’t wait for a crisis to reset an outgrown chapter—redesign consciously before tension explodes.' },
+          plus: { ru: 'Редкая стойкость и умение заново собирать жизнь сильнее прежнего.', en: 'Resilience and ability to rebuild stronger.' },
+          minus: { ru: 'Резкие обрывы после затянутого терпения.', en: 'Abrupt burnouts after tolerating misalignment too long.' }
         }
       }
     },
     astro: {
       label: { ru: 'Западная астрология · Синастрия', en: 'Western Astrology · Synastry' },
+      guide: {
+        ru: 'Сплошные линии внутри круга показывают естественную лёгкость и поддержку, пунктир — где разные характеры проверяют пару на зрелость.',
+        en: 'Solid chords show effortless harmony and support; dashed lines mark where contrasting temperaments call for maturity.'
+      },
       items: {
         'as-sun': {
-          chip: { ru: '☉ Солнце / Венера', en: '☉ Sun / Venus' },
+          chip: { ru: 'Характер (Большая тройка)', en: 'Core Trio' },
           tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
-          code: { ru: 'Астрология · Большая тройка', en: 'Astrology · Big Three' },
-          title: { ru: 'Солнце в Весах · Луна в Овне · ASC Лев', en: 'Libra Sun · Aries Moon · Leo Rising' },
-          meta: { ru: 'Тропический зодиак · расчёт по эфемеридам DE440', en: 'Tropical zodiac · DE440 ephemeris precision' },
-          body: { ru: 'Мягкая дипломатичная подача снаружи и прямой, смелый, огненный характер внутри. Важно равноправное партнёрство, где уважают ваш вкус и самостоятельность.', en: 'Graceful diplomacy on the outside paired with a bold, fiery emotional core. You thrive in equal partnerships with mutual respect.' },
+          code: { ru: 'Астрология · Солнце · Луна · ASC', en: 'Astrology · Big Three' },
+          title: { ru: 'Мягкая подача снаружи, огонь внутри', en: 'Diplomatic Grace, Bold Inner Fire' },
+          meta: { ru: 'Весы · Овен · Лев · расчёт NASA JPL DE440', en: 'Libra · Aries · Leo · NASA JPL DE440' },
+          brief: { ru: 'Дипломатичность и тонкий вкус снаружи, но прямой, смелый и страстный характер внутри. Вам нужно равное партнёрство, где уважают вашу свободу.', en: 'Graceful diplomacy paired with a fearless emotional core. You flourish in equal partnerships built on mutual respect.' },
           plus: { ru: 'Харизма, эстетический вкус, честность и живой драйв.', en: 'Warm presence, taste, candor, and vitality.' },
-          minus: { ru: 'Внутренний конфликт между «быть дипломатом» и «рубить правду».', en: 'Tension between keeping harmony and speaking bluntly.' }
+          minus: { ru: 'Внутренние качели между «сгладить угол» и «сказать прямо».', en: 'Tension between keeping peace and speaking bluntly.' }
         },
         'as-trine': {
-          chip: { ru: '☉ △ ♃ Гармония', en: '☉ △ ♃ Trine' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Синастрия · Точный аспект (орб 0.3°)', en: 'Synastry · Tight Aspect (0.3° orb)' },
-          title: { ru: 'Солнце в гармонии с Юпитером партнёра', en: 'Sun Harmonizing With Partner’s Jupiter' },
-          meta: { ru: 'Классический аспект роста, путешествий и доверия', en: 'Classic signature of mutual expansion & trust' },
-          body: { ru: 'Рядом с этим человеком мир становится шире: хочется планировать поездки, пробовать новое, смеяться и верить в масштабные идеи.', en: 'Life feels bigger together—easy optimism, shared horizons, travel plans, and genuine encouragement.' },
+          chip: { ru: 'Лёгкость вместе (☉ △ ♃)', en: 'Easy Flow (☉ △ ♃)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Синастрия · точная гармония (0.3°)', en: 'Synastry · Exact Harmony (0.3°)' },
+          title: { ru: 'Рядом мир становится шире', en: 'Mutual Expansion & Trust' },
+          meta: { ru: 'Один из лучших показателей для поездок и общих планов', en: 'Classic signature of shared horizons and optimism' },
+          brief: { ru: 'Вместе легко мечтать, смеяться, планировать поездки и пробовать новое — партнёр искренне верит в ваш масштаб.', en: 'Life feels bigger together—easy optimism, travel plans, and genuine encouragement.' },
           plus: { ru: 'Лёгкость в планах, взаимная вера и вдохновение.', en: 'Shared optimism, big ideas, and uplifting energy.' },
-          minus: { ru: 'Обещания на подъёме, которые потом важно подкреплять планом.', en: 'Overpromising on highs without grounding the details.' }
+          minus: { ru: 'Обещания на подъёме, которые потом важно подкреплять планом.', en: 'Overpromising on highs without grounding details.' }
         },
         'as-square': {
-          chip: { ru: '♄ □ ☉ Квадрат', en: '♄ □ ☉ Square' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Синастрия · Точка роста (орб 0.1°)', en: 'Synastry · Growth Edge (0.1° orb)' },
-          title: { ru: 'Точный квадрат Сатурна к Солнцу', en: 'Exact Saturn Square Sun' },
-          meta: { ru: 'Проверка отношений на взрослость и честные границы', en: 'A real test of maturity and clear boundaries' },
-          body: { ru: 'Сильный «клей» и одновременно высокая планка: партнёр невольно подсвечивает зоны, где не хватает дисциплины. Работает отлично, если не скатываться в критику и контроль.', en: 'Creates serious staying power alongside high standards. Works beautifully when framed as honest support rather than criticism.' },
-          plus: { ru: 'Укрепляет характер и переводит пару в зрелый формат.', en: 'Builds real commitment and personal maturity.' },
-          minus: { ru: 'Ощущение оценки, давления или сопротивления в быту.', en: 'Feeling judged or pressured if criticism replaces empathy.' }
+          chip: { ru: 'Проверка на зрелость (♄ □ ☉)', en: 'Maturity Test (♄ □ ☉)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Синастрия · напряжённый аспект (0.1°)', en: 'Synastry · Tension Aspect (0.1°)' },
+          title: { ru: 'Высокая планка и серьёзный «клей»', en: 'High Standards & Staying Power' },
+          meta: { ru: 'Точка роста пары на длинной дистанции', en: 'Long-term maturity checkpoint' },
+          brief: { ru: 'Партнёр невольно подсвечивает зоны, где не хватает опоры и дисциплины. Отлично укрепляет союз, если не скатываться в контроль и упрёки.', en: 'Creates real commitment alongside high standards. Thrives on honest support rather than criticism.' },
+          plus: { ru: 'Укрепляет характер и переводит пару во взрослый формат.', en: 'Builds real staying power and personal growth.' },
+          minus: { ru: 'Ощущение оценки или сопротивления в бытовых мелочах.', en: 'Feeling judged if critique replaces empathy.' }
         }
       }
     },
     east: {
       label: { ru: 'Ба-Цзы · Джйотиш · Нумерология', en: 'BaZi · Jyotish · Numerology' },
+      guide: {
+        ru: 'Три независимые восточные и числовые проверки: баланс стихий, итоговый балл совместимости из 36 и совпадение склада ума.',
+        en: 'Three independent checks: elemental harmony, a 36-point compatibility score, and core mindset resonance.'
+      },
       items: {
         'ea-bazi': {
-          chip: { ru: 'Ба-Цзы · 辛卯', en: 'BaZi · 辛卯' },
-          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
-          code: { ru: 'Ба-Цзы · Слияние Домов Брака', en: 'BaZi · Marriage Palace Harmony' },
-          title: { ru: 'Металл Инь 辛 на Кролике + слияние 卯戌', en: 'Yin Metal 辛 on Rabbit + 卯戌 Fusion' },
-          meta: { ru: 'Учтено истинное солнечное время рождения', en: 'Calculated with True Solar Time' },
-          body: { ru: 'Ювелирный Металл с высокой планкой вкуса и ценности. В паре срабатывает классическое слияние «Шесть Гармоний» (шанс 1 из 12) — сильное притяжение, которому важно давать движение и воздух.', en: 'Refined Yin Metal with high aesthetic standards. In compatibility, the Six Harmonies fusion sparks natural magnetism—just avoid heavy routine.' },
-          plus: { ru: 'Сильное романтическое притяжение и взаимное усиление.', en: 'Natural romantic pull and elemental balance.' },
-          minus: { ru: 'Два Металла в ссоре режут словом; избыток Земли тянет в застой.', en: 'Sharp words in conflict; excess Earth invites inertia.' }
+          chip: { ru: 'Стихии пары (Ба-Цзы)', en: 'Elements (BaZi)' },
+          tier: { ru: 'Брифинг + Полный разбор', en: 'Briefing + Deep Dive', pro: true },
+          code: { ru: 'Ба-Цзы · слияние Домов Брака', en: 'BaZi · Marriage Palace Fusion' },
+          title: { ru: 'Сильное притяжение, которому нужно движение', en: 'Strong Pull That Needs Motion' },
+          meta: { ru: 'Шесть Гармоний (шанс 1 из 12) · истинное солнечное время', en: 'Six Harmonies fusion (1 in 12) · True Solar Time' },
+          brief: { ru: 'Высокая планка вкуса и редкое романтическое слияние стихий. Главное для пары — не вязнуть в тяжёлой бытовой рутине, чаще менять обстановку.', en: 'High aesthetic taste and rare elemental magnetism. Keep life moving—stagnant routine dims the spark.' },
+          plus: { ru: 'Сильное притяжение и взаимное усиление в делах.', en: 'Natural romantic pull and mutual reinforcement.' },
+          minus: { ru: 'В ссоре оба остры на слово; избыток Земли тянет в инертность.', en: 'Sharp words in conflict; excess Earth invites inertia.' }
         },
         'ea-jyotish': {
-          chip: { ru: 'Джйотиш · 26/36', en: 'Jyotish · 26/36' },
-          tier: { ru: 'Базовый + Pro', en: 'Core + Pro', pro: false },
-          code: { ru: 'Джйотиш · Аштакута Милан', en: 'Jyotish · Ashtakoota Match' },
-          title: { ru: '26 из 36 баллов · Сидерический Lahiri', en: '26 / 36 Score · Sidereal Lahiri' },
-          meta: { ru: 'Нади 8/8 · Гана 6/6 · Граха Майтри 5/5 · Тара 3/3', en: 'Nadi 8/8 · Gana 6/6 · Graha Maitri 5/5 · Tara 3/3' },
-          body: { ru: 'Высокий уровень биологической химии и совпадения базовых ценностей. В полной карте показаны все 8 шкал, накшатры Луны/Венеры и нюансы 7-го дома.', en: 'Strong biological chemistry and aligned values. Full reading unpacks all 8 kootas, lunar nakshatras, and 7th-house dynamics.' },
-          plus: { ru: 'Максимум по химии (Нади 8/8) и дружбе умов (5/5).', en: 'Top marks for chemistry (Nadi 8/8) and mental friendship.' },
-          minus: { ru: 'Разный способ проживать кризисы — важно не заражать друг друга спадом.', en: 'Different crisis styles—protect each other during low moods.' }
+          chip: { ru: 'Балл 26/36 (Джйотиш)', en: 'Score 26/36 (Jyotish)' },
+          tier: { ru: 'Базовый + Полный разбор', en: 'Core + Deep Dive', pro: false },
+          code: { ru: 'Джйотиш · сидерический расчёт', en: 'Jyotish · Sidereal Match' },
+          title: { ru: 'Уверенная совместимость выше среднего', en: 'Strong Overall Match (26 / 36)' },
+          meta: { ru: 'Химия 8/8 · Ценности 6/6 · Дружба умов 5/5', en: 'Chemistry 8/8 · Values 6/6 · Mind 5/5' },
+          brief: { ru: 'Отличное совпадение на уровне биологической химии, темперамента и ценностей. В полном разборе видны все 8 шкал и уязвимые точки в спадах.', en: 'Top marks for chemistry, temperament, and shared values. Full breakdown unpacks all 8 pillars and low-mood triggers.' },
+          plus: { ru: 'Максимум по притяжению и интеллектуальному родству.', en: 'Top scores for chemistry and mental friendship.' },
+          minus: { ru: 'Разный способ переживать кризисы — важно не замыкаться.', en: 'Different crisis styles—avoid mutual withdrawal.' }
         },
         'ea-num': {
-          chip: { ru: 'Числа · 7 + 7', en: 'Numbers · 7 + 7' },
+          chip: { ru: 'Склад ума 7 + 7 (Числа)', en: 'Mindset 7 + 7 (Numbers)' },
           tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
-          code: { ru: 'Нумерология · Психоматрица', en: 'Numerology · Psychomatrix' },
-          title: { ru: 'Совпадение Числа Души 7 + 7', en: 'Matching Soul Number 7 + 7' },
-          meta: { ru: 'Вероятность совпадения ~11% · работает без времени рождения', en: '~11% match probability · works without birth time' },
-          body: { ru: 'Оба стремятся к сути, ценят глубину и уважают личное пространство. Риск двух Семёрок — «прокручивать» диалог в голове быстрее, чем сказать друг другу прямо.', en: 'Both seek depth, truth, and personal breathing room. The only trap: overthinking a conversation internally instead of voicing it.' },
-          plus: { ru: 'Понимание с полуслова и отсутствие поверхностной фальши.', en: 'Intuitive understanding with zero superficial drama.' },
+          code: { ru: 'Нумерология · психоматрица', en: 'Numerology · Psychomatrix' },
+          title: { ru: 'Редкое родство глубины (7 + 7)', en: 'Rare Wavelength Match (7 + 7)' },
+          meta: { ru: 'Встречается у ~11% пар · работает без времени рождения', en: '~11% match rate · works without birth time' },
+          brief: { ru: 'Оба ищут суть, ценят искренность и личное пространство. Единственная ловушка — передумывать диалог в голове быстрее, чем сказать вслух.', en: 'Both value depth, honesty, and personal space. Only trap: overthinking internally instead of speaking directly.' },
+          plus: { ru: 'Понимание с полуслова и ноль поверхностной фальши.', en: 'Intuitive understanding with zero superficial drama.' },
           minus: { ru: 'При стрессе оба могут одновременно уйти в тишину.', en: 'Under stress, both may retreat into silence at once.' }
         }
       }
     }
   };
+
+  function applyPalette(pal) {
+    const valid = ['alabaster', 'sage', 'obsidian', 'quartz', 'ultraviolet'];
+    const target = valid.includes(pal) ? pal : 'ultraviolet';
+    shell.setAttribute('data-palette', target);
+    document.querySelectorAll('[data-set-palette]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-set-palette') === target);
+    });
+    document.getElementById('paletteNote').textContent = paletteNotes[currentLang][target];
+  }
 
   function applyLang() {
     document.documentElement.lang = currentLang;
@@ -1792,6 +2027,7 @@
   function renderInspector() {
     const sys = nodesData[currentSys];
     document.getElementById('mapLabel').textContent = sys.label[currentLang];
+    document.getElementById('mapGuide').textContent = sys.guide[currentLang];
     const item = sys.items[currentNode] || Object.values(sys.items)[0];
     const tierEl = document.getElementById('inspTier');
     tierEl.textContent = item.tier[currentLang];
@@ -1799,7 +2035,7 @@
     document.getElementById('inspCode').textContent = item.code[currentLang];
     document.getElementById('inspTitle').textContent = item.title[currentLang];
     document.getElementById('inspMeta').textContent = item.meta[currentLang];
-    document.getElementById('inspBody').textContent = item.body[currentLang];
+    document.getElementById('inspBrief').textContent = item.brief[currentLang];
     document.getElementById('inspPlus').textContent = item.plus[currentLang];
     document.getElementById('inspMinus').textContent = item.minus[currentLang];
 
@@ -1841,17 +2077,10 @@
     renderInspector();
   }
 
-  // Palette buttons
   document.querySelectorAll('[data-set-palette]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const pal = btn.getAttribute('data-set-palette');
-      shell.setAttribute('data-palette', pal);
-      document.querySelectorAll('[data-set-palette]').forEach(b => b.classList.toggle('active', b === btn));
-      document.getElementById('paletteNote').textContent = paletteNotes[currentLang][pal];
-    });
+    btn.addEventListener('click', () => applyPalette(btn.getAttribute('data-set-palette')));
   });
 
-  // Language buttons
   document.querySelectorAll('[data-set-lang]').forEach(btn => {
     btn.addEventListener('click', () => {
       currentLang = btn.getAttribute('data-set-lang');
@@ -1860,7 +2089,6 @@
     });
   });
 
-  // Form mode tabs
   function setMode(mode) {
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
     document.getElementById('partnerBlock').classList.toggle('visible', mode === 'pair' || mode === 'gift');
@@ -1871,14 +2099,12 @@
   });
   document.getElementById('jumpGift').addEventListener('click', () => setMode('gift'));
 
-  // Unknown birth time toggle
   document.getElementById('unknownTime').addEventListener('change', (e) => {
     const input = document.getElementById('timeA');
     input.disabled = e.target.checked;
     input.style.opacity = e.target.checked ? '0.45' : '1';
   });
 
-  // System tabs & interactive nodes
   document.querySelectorAll('.sys-tab').forEach(btn => {
     btn.addEventListener('click', () => selectSystem(btn.getAttribute('data-sys')));
   });
@@ -1886,6 +2112,8 @@
     el.addEventListener('click', () => selectNode(el.getAttribute('data-node')));
   });
 
+  const urlTheme = new URLSearchParams(window.location.search).get('theme');
+  applyPalette(urlTheme || 'ultraviolet');
   applyLang();
 </script>
 </body>
