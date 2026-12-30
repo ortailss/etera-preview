@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etera — Открывай свои грани</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ==================== THEME PRESETS ==================== */
+  .landing-shell {
+    --bg: #FAF8F4;
+    --bg-subtle: #F3EFE8;
+    --surface: #FFFFFF;
+    --surface-tint: #F7F3EC;
+    --ink: #1B1A17;
+    --ink-soft: #5A564F;
+    --ink-muted: #847F76;
+    --line: rgba(27, 26, 23, 0.11);
+    --line-strong: rgba(27, 26, 23, 0.22);
+    --accent: #B35C44;
+    --accent-soft: rgba(179, 92, 68, 0.10);
+    --accent-border: rgba(179, 92, 68, 0.30);
+    --accent-2: #4A6B5D;
+    --accent-2-soft: rgba(74, 107, 93, 0.11);
+    --gold: #9A7442;
+    --gold-soft: rgba(154, 116, 66, 0.12);
+    --btn-bg: #1B1A17;
+    --btn-ink: #FAF8F4;
+    --svg-muted: rgba(27, 26, 23, 0.16);
+    --svg-open: #FAF8F4;
+    --svg-def-a: #C67A5E;
+    --svg-def-b: #5A7D6D;
+    --svg-def-c: #B8935B;
+    --svg-def-d: #636B8A;
+    --svg-spark: #C27A3E;
+    --shadow-soft: 0 12px 34px rgba(27, 26, 23, 0.05);
+    --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.58;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .landing-shell[data-palette="sage"] {
+    --bg: #F3F6F2;
+    --bg-subtle: #E8EFE6;
+    --surface: #FCFDFB;
+    --surface-tint: #EEF3EC;
+    --ink: #17231D;
+    --ink-soft: #4B5D53;
+    --ink-muted: #75867C;
+    --line: rgba(23, 35, 29, 0.11);
+    --line-strong: rgba(23, 35, 29, 0.22);
+    --accent: #2C5342;
+    --accent-soft: rgba(44, 83, 66, 0.10);
+    --accent-border: rgba(44, 83, 66, 0.28);
+    --accent-2: #8E6E46;
+    --accent-2-soft: rgba(142, 110, 70, 0.12);
+    --gold: #8E6E46;
+    --gold-soft: rgba(142, 110, 70, 0.12);
+    --btn-bg: #203A2E;
+    --btn-ink: #F5F8F4;
+    --svg-muted: rgba(23, 35, 29, 0.16);
+    --svg-open: #F6F9F5;
+    --svg-def-a: #3C6A55;
+    --svg-def-b: #9A7A50;
+    --svg-def-c: #5D7E73;
+    --svg-def-d: #4B5F70;
+    --svg-spark: #A9773E;
+    --shadow-soft: 0 12px 34px rgba(23, 35, 29, 0.05);
+  }
+
+  .landing-shell[data-palette="obsidian"] {
+    --bg: #111214;
+    --bg-subtle: #181A1E;
+    --surface: #1A1C20;
+    --surface-tint: #21242A;
+    --ink: #F2EFE9;
+    --ink-soft: #B5B0A6;
+    --ink-muted: #848078;
+    --line: rgba(242, 239, 233, 0.11);
+    --line-strong: rgba(242, 239, 233, 0.24);
+    --accent: #D4AE7A;
+    --accent-soft: rgba(212, 174, 122, 0.13);
+    --accent-border: rgba(212, 174, 122, 0.34);
+    --accent-2: #7BA896;
+    --accent-2-soft: rgba(123, 168, 150, 0.13);
+    --gold: #D4AE7A;
+    --gold-soft: rgba(212, 174, 122, 0.13);
+    --btn-bg: #EDE8DE;
+    --btn-ink: #121316;
+    --svg-muted: rgba(242, 239, 233, 0.17);
+    --svg-open: #17191D;
+    --svg-def-a: #C89A62;
+    --svg-def-b: #689483;
+    --svg-def-c: #B97768;
+    --svg-def-d: #7987A8;
+    --svg-spark: #E0AE6A;
+    --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.34);
+  }
+
+  .landing-shell[data-palette="quartz"] {
+    --bg: #FBF6F4;
+    --bg-subtle: #F4E9E5;
+    --surface: #FFFDFC;
+    --surface-tint: #F8EFEA;
+    --ink: #241B1A;
+    --ink-soft: #635351;
+    --ink-muted: #8E7D7A;
+    --line: rgba(36, 27, 26, 0.11);
+    --line-strong: rgba(36, 27, 26, 0.22);
+    --accent: #82404D;
+    --accent-soft: rgba(130, 64, 77, 0.10);
+    --accent-border: rgba(130, 64, 77, 0.28);
+    --accent-2: #9B7152;
+    --accent-2-soft: rgba(155, 113, 82, 0.12);
+    --gold: #9B7152;
+    --gold-soft: rgba(155, 113, 82, 0.12);
+    --btn-bg: #2E1F21;
+    --btn-ink: #FBF6F4;
+    --svg-muted: rgba(36, 27, 26, 0.16);
+    --svg-open: #FBF6F4;
+    --svg-def-a: #985360;
+    --svg-def-b: #B08262;
+    --svg-def-c: #6D7A6E;
+    --svg-def-d: #6A637D;
+    --svg-spark: #B56E4B;
+    --shadow-soft: 0 12px 34px rgba(36, 27, 26, 0.05);
+  }
+
+  /* ==================== STYLE LAB BAR ==================== */
+  .lab-bar {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .lab-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lab-label {
+    color: var(--ink-muted);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 10.5px;
+  }
+  .palette-pills {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pal-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 4px 10px 4px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+  .pal-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .pal-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    padding: 2px;
+  }
+  .lang-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+  .lab-note {
+    width: 100%;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    padding-top: 2px;
+  }
+
+  /* ==================== CONTAINER & NAV ==================== */
+  .inner {
+    padding: 0 28px;
+  }
+  @media (max-width: 600px) {
+    .inner { padding: 0 16px; }
+    .lab-bar { padding: 10px 14px; }
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-word {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    font-weight: 400;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .nav-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    font-family: var(--font-sans);
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    padding: 42px 0 38px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 700px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+    .hero { padding: 28px 0 28px; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  @media (max-width: 700px) {
+    h1 { font-size: 30px; }
+  }
+  .hero-lead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.62;
+    margin: 0 0 20px;
+    max-width: 48ch;
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-facts i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* ==================== CALCULATOR CARD ==================== */
+  .calc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--bg-subtle);
+    padding: 4px;
+    border-radius: 11px;
+    margin-bottom: 16px;
+  }
+  .mode-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .mode-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .person-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .field label {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .field input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: var(--font-sans);
+    outline: none;
+  }
+  .field input:focus {
+    border-color: var(--accent);
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 2px 0 12px;
+    cursor: pointer;
+  }
+  .check-row input { accent-color: var(--accent); }
+  .partner-block {
+    border-top: 1px dashed var(--line-strong);
+    margin-top: 10px;
+    padding-top: 12px;
+    display: none;
+  }
+  .partner-block.visible { display: block; }
+  .gift-note {
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .gift-note.visible { display: block; }
+  .calc-submit {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+  .calc-privacy {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* ==================== SECTION BASE ==================== */
+  .section {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 27px;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .sec-sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 50ch;
+    margin: 6px 0 0;
+  }
+
+  /* ==================== INTERACTIVE MAP DEMO ==================== */
+  .sys-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .sys-tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.16s ease;
+  }
+  .sys-tab:hover { border-color: var(--line-strong); color: var(--ink); }
+  .sys-tab.active {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
+  }
+
+  .demo-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+  @media (max-width: 680px) {
+    .demo-frame { grid-template-columns: 1fr; padding: 15px; }
+  }
+  .map-canvas {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .map-caption {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .hint-chip {
+    font-size: 10.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .map-svg {
+    width: 100%;
+    max-width: 245px;
+    height: auto;
+    display: block;
+  }
+  .clickable-node {
+    cursor: pointer;
+    transition: opacity 0.16s ease, filter 0.16s ease;
+  }
+  .clickable-node:hover { opacity: 0.82; }
+  .clickable-node.selected-node {
+    filter: drop-shadow(0 0 5px var(--accent));
+  }
+
+  .inspector {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .insp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tier-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tier-free {
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+  }
+  .tier-pro {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .insp-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    line-height: 1.2;
+    margin: 4px 0 2px;
+  }
+  .insp-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+  .insp-body {
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+  .insp-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 500px) {
+    .insp-split { grid-template-columns: 1fr; }
+  }
+  .mini-note {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 11px;
+    font-size: 12.5px;
+  }
+  .mini-note b {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .quick-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .node-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .node-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* BaZi + Jyotish inline visual inside map-canvas */
+  .east-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .pillar-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .pillar-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .pillar-k { font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
+  .pillar-h { font-size: 20px; font-weight: 600; margin: 2px 0; }
+  .pillar-e { font-size: 10.5px; color: var(--ink-soft); }
+  .score-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .score-num {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--accent-2);
+    line-height: 1;
+  }
+  .bar-track {
+    height: 6px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent-2);
+    border-radius: 999px;
+  }
+
+  /* ==================== SYNTHESIS / WHY 6 SYSTEMS ==================== */
+  .synth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 660px) {
+    .synth-grid { grid-template-columns: 1fr; }
+  }
+  .synth-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .synth-card h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-2);
+  }
+  .synth-card.warn h3 { color: var(--accent); }
+  .synth-item {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .synth-item:first-of-type { border-top: none; padding-top: 0; }
+  .synth-item strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .synth-item p { margin: 0 0 6px; font-size: 13px; color: var(--ink-soft); }
+  .sys-tag {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .locked-teaser {
+    margin-top: 14px;
+    background: var(--surface-tint);
+    border: 1px dashed var(--accent-border);
+    border-radius: 14px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .locked-teaser p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ==================== GIFT BLOCK ==================== */
+  .gift-banner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 660px) {
+    .gift-banner { grid-template-columns: 1fr; }
+  }
+  .booklet-mock {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .booklet-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .booklet-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.22;
+  }
+  .booklet-meta {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ==================== PRICING ==================== */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 700px) {
+    .price-grid { grid-template-columns: 1fr; }
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: var(--surface-tint);
+  }
+  .price-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .price-val {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    margin: 6px 0 4px;
+    line-height: 1.1;
+  }
+  .price-val small {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .price-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .price-list li {
+    padding-left: 14px;
+    position: relative;
+  }
+  .price-list li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    left: 0;
+    top: 7px;
+  }
+
+  /* ==================== PRIVACY & FOOTER ==================== */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 660px) {
+    .trust-grid { grid-template-columns: 1fr; }
+  }
+  .trust-item {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 12px;
+  }
+  .trust-item b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .trust-item p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+  footer {
+    padding: 20px 0 26px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* GitHub Pages full-bleed layout */
+  .landing-shell {
+    max-width: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    min-height: 100vh;
+  }
+  .lab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(8px);
+  }
+  .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  @media (max-width: 600px) {
+    .inner { padding: 0 16px; }
+  }
+
+</style>
+</head>
+<body>
+<div class="landing-shell" id="shell" data-palette="alabaster">
+  <!-- LIVE VISUAL CONCEPT SWITCHER -->
+  <div class="lab-bar">
+    <div class="lab-left">
+      <span class="lab-label" data-i18n="labTitle">Концепт визуала</span>
+      <div class="palette-pills" role="group" aria-label="Visual themes">
+        <button class="pal-btn active" type="button" data-set-palette="alabaster">
+          <span class="dot" style="background:#FAF8F4;box-shadow:inset 0 0 0 3px #B35C44"></span>
+          <span data-i18n="palAlabaster">01 Алебастр</span>
+        </button>
+        <button class="pal-btn" type="button" data-set-palette="sage">
+          <span class="dot" style="background:#E8EFE6;box-shadow:inset 0 0 0 3px #2C5342"></span>
+          <span data-i18n="palSage">02 Шалфей</span>
+        </button>
+        <button class="pal-btn" type="button" data-set-palette="obsidian">
+          <span class="dot" style="background:#181A1E;box-shadow:inset 0 0 0 3px #D4AE7A"></span>
+          <span data-i18n="palObsidian">03 Обсидиан</span>
+        </button>
+        <button class="pal-btn" type="button" data-set-palette="quartz">
+          <span class="dot" style="background:#F4E9E5;box-shadow:inset 0 0 0 3px #82404D"></span>
+          <span data-i18n="palQuartz">04 Кварц</span>
+        </button>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" type="button" data-set-lang="ru">RU</button>
+      <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+    </div>
+    <div class="lab-note" id="paletteNote">Алебастр — тёплая бумажно-журнальная палитра и терракота: воздух, ясность и ноль «магического» шума.</div>
+  </div>
+
+  <div class="inner">
+    <!-- TOP NAV -->
+    <nav class="site-nav">
+      <a href="#top" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="currentColor" stroke-width="1.3"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+          <line x1="3" y1="7" x2="21" y2="17" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+          <line x1="21" y1="7" x2="3" y2="17" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+          <circle cx="12" cy="12" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-word">ETERA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#demo" data-i18n="navMaps">6 систем</a>
+        <a href="#synthesis" data-i18n="navPair">Совместимость</a>
+        <a href="#gift" data-i18n="navGift">В подарок</a>
+        <a href="#pricing" data-i18n="navPrice">Тарифы</a>
+      </div>
+      <a href="#demo" class="btn btn-primary btn-sm" data-i18n="navCta">Открыть демо</a>
+    </nav>
+
+    <!-- HERO + INTERACTIVE FORM -->
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroBadge">6 систем самопознания · без регистрации</div>
+          <h1 data-i18n="heroTitle">Открывай свои грани — на понятном языке.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Введите дату, время и город рождения. Etera сделает точный астрономический расчёт сразу по шести системам, переведёт сложные схемы в честный портрет вас или вашей пары — и покажет точки, где все системы независимо сошлись.
+          </p>
+          <div class="hero-facts">
+            <span><i></i><em style="font-style:normal" data-i18n="fact1">Точность уровня NASA JPL</em></span>
+            <span><i></i><em style="font-style:normal" data-i18n="fact2">Учёт исторических часовых поясов</em></span>
+            <span><i></i><em style="font-style:normal" data-i18n="fact3">Без аккаунта и хранения ПДн</em></span>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" type="button" data-mode="self" data-i18n="modeSelf">Для себя</button>
+            <button class="mode-tab" type="button" data-mode="pair" data-i18n="modePair">Совместимость</button>
+            <button class="mode-tab" type="button" data-mode="gift" data-i18n="modeGift">В подарок</button>
+          </div>
+
+          <div class="gift-note" id="giftNote" data-i18n="giftHint">
+            Создадим персональную страницу-открытку по закрытой ссылке и аккуратный PDF — идеально для свидания или тёплого подарка.
+          </div>
+
+          <div class="person-label">
+            <span data-i18n="personA">Первая карта</span>
+            <span style="font-weight:500;text-transform:none;letter-spacing:0" data-i18n="noNameReq">имя по желанию</span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label data-i18n="lblDate">Дата рождения</label>
+              <input type="text" value="14.05.1995" aria-label="Birth date">
+            </div>
+            <div class="field">
+              <label data-i18n="lblTime">Время</label>
+              <input type="text" id="timeA" value="09:40" aria-label="Birth time">
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="lblCity">Город рождения</label>
+            <input type="text" value="Санкт-Петербург, Россия (UTC+4)" aria-label="Birth city">
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="unknownTime">
+            <span data-i18n="lblUnknown">Не знаю точное время рождения</span>
+          </label>
+
+          <div class="partner-block" id="partnerBlock">
+            <div class="person-label"><span data-i18n="personB">Вторая карта (партнёр)</span></div>
+            <div class="form-row">
+              <div class="field">
+                <label data-i18n="lblDate">Дата рождения</label>
+                <input type="text" value="22.11.1991" aria-label="Partner birth date">
+              </div>
+              <div class="field">
+                <label data-i18n="lblTime">Время</label>
+                <input type="text" value="18:15" aria-label="Partner birth time">
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="lblCity">Город рождения</label>
+              <input type="text" value="Берлин, Германия (UTC+1)" aria-label="Partner birth city">
+            </div>
+          </div>
+
+          <a href="#demo" class="btn btn-primary calc-submit" data-i18n="calcBtn">Показать базовую карту бесплатно</a>
+          <div class="calc-privacy" data-i18n="calcNote">Базовые карты всех 6 систем — бесплатно и без регистрации.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE MAP SHOWCASE -->
+    <section class="section" id="demo">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="demoKicker">Интерактивный разбор</div>
+          <h2 data-i18n="demoTitle">Нажимайте на элементы карты — без заумных формул</h2>
+          <p class="sec-sub" data-i18n="demoSub">Базовая структура открыта сразу. Детальный разбор каждого центра, канала, аспекта и точки трения пары раскрывается по клику.</p>
+        </div>
+      </div>
+
+      <div class="sys-tabs" role="tablist">
+        <button class="sys-tab active" type="button" data-sys="hd" data-i18n="tabHD">Human Design</button>
+        <button class="sys-tab" type="button" data-sys="matrix" data-i18n="tabMatrix">Матрица Судьбы</button>
+        <button class="sys-tab" type="button" data-sys="astro" data-i18n="tabAstro">Западная астрология</button>
+        <button class="sys-tab" type="button" data-sys="east" data-i18n="tabEast">Ба-Цзы · Джйотиш · Числа</button>
+      </div>
+
+      <div class="demo-frame">
+        <div class="map-canvas">
+          <div class="map-caption">
+            <span id="mapLabel">Бодиграф · Композит пары (8–1)</span>
+            <span class="hint-chip" data-i18n="clickHint">Кликабельно</span>
+          </div>
+
+          <!-- SVG 1: HUMAN DESIGN (Original minimal architectural style) -->
+          <svg id="svg-hd" class="map-svg" viewBox="0 0 240 318" role="img" aria-label="Interactive Human Design Bodygraph">
+            <g stroke="var(--svg-muted)" stroke-width="2.6" stroke-linecap="round" fill="none">
+              <line x1="108" y1="42" x2="108" y2="62"/>
+              <line x1="120" y1="42" x2="120" y2="62"/>
+              <line x1="132" y1="42" x2="132" y2="62"/>
+              <line x1="108" y1="92" x2="108" y2="114"/>
+              <line x1="120" y1="98" x2="120" y2="114"/>
+              <line x1="132" y1="92" x2="132" y2="114"/>
+              <line x1="120" y1="148" x2="120" y2="164"/>
+              <line x1="120" y1="208" x2="120" y2="224"/>
+              <line x1="56" y1="234" x2="98" y2="234"/>
+              <line x1="142" y1="234" x2="184" y2="234"/>
+              <line x1="108" y1="258" x2="108" y2="278"/>
+              <line x1="120" y1="258" x2="120" y2="278"/>
+              <line x1="132" y1="258" x2="132" y2="278"/>
+              <polyline points="42,248 70,276 98,292"/>
+              <polyline points="198,248 170,276 142,292"/>
+              <polyline points="98,136 42,188 42,216"/>
+              <polyline points="142,136 198,188 198,216"/>
+            </g>
+            <!-- Highlighted active channels -->
+            <line class="clickable-node selected-node" data-node="hd-spark" x1="42" y1="248" x2="98" y2="292" stroke="var(--svg-spark)" stroke-width="4.4" stroke-linecap="round"/>
+            <line class="clickable-node" data-node="hd-mind" x1="108" y1="42" x2="108" y2="62" stroke="var(--svg-def-d)" stroke-width="4.2" stroke-linecap="round"/>
+            <line class="clickable-node" data-node="hd-emo" x1="198" y1="248" x2="142" y2="292" stroke="var(--svg-def-a)" stroke-width="4.2" stroke-dasharray="5,3" stroke-linecap="round"/>
+
+            <!-- Centers -->
+            <polygon class="clickable-node" data-node="hd-mind" points="120,8 97,42 143,42" fill="var(--svg-def-c)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2" stroke-linejoin="round"/>
+            <polygon class="clickable-node" data-node="hd-mind" points="97,62 143,62 120,98" fill="var(--svg-def-b)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2" stroke-linejoin="round"/>
+            <rect class="clickable-node" data-node="hd-throat" x="98" y="114" width="44" height="34" rx="5" fill="var(--svg-open)" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4,2.5"/>
+            <text x="120" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="var(--accent)" pointer-events="none">Горло</text>
+            <polygon class="clickable-node" data-node="hd-spark" points="120,164 142,186 120,208 98,186" fill="var(--svg-def-c)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="120" y="189" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF" pointer-events="none">G</text>
+            <polygon class="clickable-node" data-node="hd-spark" points="22,212 60,234 22,256" fill="var(--svg-def-b)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2" stroke-linejoin="round"/>
+            <rect class="clickable-node" data-node="hd-spark" x="98" y="224" width="44" height="34" rx="5" fill="var(--svg-def-a)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2"/>
+            <text x="120" y="244" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFF" pointer-events="none">Сакрал</text>
+            <polygon class="clickable-node" data-node="hd-emo" points="218,212 180,234 218,256" fill="var(--svg-def-a)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2" stroke-linejoin="round"/>
+            <text x="202" y="237" text-anchor="middle" font-size="7" font-weight="700" fill="#FFF" pointer-events="none">Эмоции</text>
+            <rect class="clickable-node" data-node="hd-spark" x="98" y="278" width="44" height="32" rx="5" fill="var(--svg-def-d)" stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1.2"/>
+            <text x="120" y="297" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFF" pointer-events="none">Корень</text>
+
+            <!-- Gate Pill -->
+            <g class="clickable-node" data-node="hd-spark">
+              <rect x="34" y="261" width="38" height="16" rx="8" fill="var(--svg-spark)"/>
+              <text x="53" y="272" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF">32–54</text>
+            </g>
+            <g class="clickable-node" data-node="hd-emo">
+              <rect x="168" y="261" width="38" height="16" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+              <text x="187" y="272" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)">19–49</text>
+            </g>
+          </svg>
+
+          <!-- SVG 2: DESTINY MATRIX (Original architectural octagram) -->
+          <svg id="svg-matrix" class="map-svg" viewBox="0 0 240 240" style="display:none" role="img" aria-label="Interactive Destiny Matrix">
+            <rect x="52" y="52" width="136" height="136" fill="none" stroke="var(--svg-muted)" stroke-width="1.4"/>
+            <rect x="52" y="52" width="136" height="136" transform="rotate(45 120 120)" fill="none" stroke="var(--line-strong)" stroke-width="1.4"/>
+            <line x1="120" y1="24" x2="120" y2="216" stroke="var(--svg-muted)" stroke-width="1"/>
+            <line x1="24" y1="120" x2="216" y2="120" stroke="var(--svg-muted)" stroke-width="1"/>
+            <line x1="52" y1="52" x2="188" y2="188" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="188" y1="52" x2="52" y2="188" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+            <!-- Nodes -->
+            <g class="clickable-node selected-node" data-node="mx-core">
+              <circle cx="120" cy="120" r="21" fill="var(--svg-def-c)" stroke="var(--ink)" stroke-opacity="0.25" stroke-width="1.2"/>
+              <text x="120" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">7</text>
+            </g>
+            <g class="clickable-node" data-node="mx-love">
+              <circle cx="164" cy="154" r="14" fill="var(--svg-def-a)"/>
+              <text x="164" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">6</text>
+            </g>
+            <g class="clickable-node" data-node="mx-money">
+              <circle cx="188" cy="120" r="15" fill="var(--svg-def-b)"/>
+              <text x="188" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">10</text>
+            </g>
+            <g class="clickable-node" data-node="mx-karma">
+              <circle cx="120" cy="212" r="15" fill="var(--svg-def-d)"/>
+              <text x="120" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">16</text>
+            </g>
+            <circle cx="120" cy="28" r="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+            <text x="120" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">10</text>
+            <circle cx="28" cy="120" r="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+            <text x="28" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">16</text>
+          </svg>
+
+          <!-- SVG 3: WESTERN ASTROLOGY WHEEL -->
+          <svg id="svg-astro" class="map-svg" viewBox="0 0 240 240" style="display:none" role="img" aria-label="Interactive Natal Wheel">
+            <circle cx="120" cy="120" r="102" fill="none" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <circle cx="120" cy="120" r="82" fill="none" stroke="var(--svg-muted)" stroke-width="1.1"/>
+            <circle cx="120" cy="120" r="56" fill="none" stroke="var(--svg-muted)" stroke-width="1"/>
+            <!-- 12 spokes -->
+            <g stroke="var(--svg-muted)" stroke-width="0.9">
+              <line x1="120" y1="18" x2="120" y2="38"/><line x1="120" y1="202" x2="120" y2="222"/>
+              <line x1="18" y1="120" x2="38" y2="120"/><line x1="202" y1="120" x2="222" y2="120"/>
+              <line x1="48" y1="48" x2="62" y2="62"/><line x1="178" y1="178" x2="192" y2="192"/>
+              <line x1="192" y1="48" x2="178" y2="62"/><line x1="62" y1="178" x2="48" y2="192"/>
+            </g>
+            <!-- Aspect chords -->
+            <line class="clickable-node selected-node" data-node="as-trine" x1="76" y1="84" x2="168" y2="96" stroke="var(--svg-def-b)" stroke-width="2.6"/>
+            <line class="clickable-node" data-node="as-square" x1="158" y1="158" x2="76" y2="84" stroke="var(--svg-def-a)" stroke-width="2.6" stroke-dasharray="4,3"/>
+            <line class="clickable-node" data-node="as-trine" x1="168" y1="96" x2="120" y2="174" stroke="var(--svg-def-b)" stroke-width="1.8" opacity="0.7"/>
+            <!-- Planets -->
+            <g class="clickable-node selected-node" data-node="as-sun">
+              <circle cx="76" cy="84" r="11" fill="var(--svg-def-c)"/>
+              <text x="76" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">☉</text>
+            </g>
+            <g class="clickable-node" data-node="as-trine">
+              <circle cx="168" cy="96" r="11" fill="var(--svg-def-b)"/>
+              <text x="168" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">♃</text>
+            </g>
+            <g class="clickable-node" data-node="as-square">
+              <circle cx="158" cy="158" r="11" fill="var(--svg-def-a)"/>
+              <text x="158" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">♄</text>
+            </g>
+            <g class="clickable-node" data-node="as-sun">
+              <circle cx="120" cy="174" r="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+              <text x="120" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">♀</text>
+            </g>
+          </svg>
+
+          <!-- PANEL 4: BAZI + JYOTISH + NUMEROLOGY -->
+          <div id="svg-east" class="east-grid" style="display:none">
+            <div class="pillars-row">
+              <button class="pillar-btn" type="button" data-node="ea-bazi">
+                <div class="pillar-k" data-i18n="pYear">Год</div>
+                <div class="pillar-h">丁丑</div>
+                <div class="pillar-e">Огонь</div>
+              </button>
+              <button class="pillar-btn" type="button" data-node="ea-bazi">
+                <div class="pillar-k" data-i18n="pMonth">Месяц</div>
+                <div class="pillar-h">庚戌</div>
+                <div class="pillar-e">Металл</div>
+              </button>
+              <button class="pillar-btn active" type="button" data-node="ea-bazi">
+                <div class="pillar-k" data-i18n="pDay">День · Я</div>
+                <div class="pillar-h">辛卯</div>
+                <div class="pillar-e">Металл Инь</div>
+              </button>
+              <button class="pillar-btn" type="button" data-node="ea-bazi">
+                <div class="pillar-k" data-i18n="pHour">Час</div>
+                <div class="pillar-h">己丑</div>
+                <div class="pillar-e">Земля</div>
+              </button>
+            </div>
+            <div class="score-box clickable-node" data-node="ea-jyotish">
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)" data-i18n="jLabel">Джйотиш · Аштакута</div>
+                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="jSub">Нади 8/8 · Гана 6/6 · Майтри 5/5</div>
+                <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+              </div>
+              <div class="score-num">26<span style="font-size:13px;color:var(--ink-muted)">/36</span></div>
+            </div>
+            <div class="score-box clickable-node" data-node="ea-num">
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)" data-i18n="nLabel">Нумерология · Психоматрица</div>
+                <div style="font-size:12.5px;color:var(--ink-soft)" data-i18n="nSub">Число пути 7 + Число партнёра 7 · редкий резонанс</div>
+              </div>
+              <div class="score-num" style="color:var(--accent)">7 / 7</div>
+            </div>
+          </div>
+
+          <div class="map-caption" style="font-size:11px">
+            <span data-i18n="timeCheck">Проверка времени: ±5 мин меняет профиль 2/5 → 3/5</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE INSPECTOR -->
+        <div class="inspector">
+          <div>
+            <div class="insp-top">
+              <span class="tier-badge tier-pro" id="inspTier">Детальный разбор · Pro</span>
+              <span style="font-size:11.5px;color:var(--ink-muted)" id="inspCode">HD · Электромагнит</span>
+            </div>
+            <h3 class="insp-title" id="inspTitle">Канал 32–54 · Ось трансформации</h3>
+            <p class="insp-meta" id="inspMeta">Парные ворота на главных Солнцах пары (вероятность 1 из 64)</p>
+            <p class="insp-body" id="inspBody">
+              Редкая связка: один даёт амбицию и импульс запускать новые циклы (54), второй — тонкое чутьё, что из этого жизнеспособно и стоит довести до результата (32). Вместе вы ощутимо расширяете масштаб друг друга.
+            </p>
+            <div class="insp-split">
+              <div class="mini-note">
+                <b data-i18n="lblStrength">В ресурсе</b>
+                <span id="inspPlus">Сильная командная тяга: идеи не зависают, а обретают форму и деньги.</span>
+              </div>
+              <div class="mini-note">
+                <b data-i18n="lblRisk">Точка внимания</b>
+                <span id="inspMinus">В усталости импульс одного может давить на ритм второго — важны паузы.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-nodes" id="quickNodes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY 6 SYSTEMS: CROSS-SYNTHESIS -->
+    <section class="section" id="synthesis">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="synKicker">Главное отличие Etera</div>
+          <h2 data-i18n="synTitle">Не один расчёт, а перекрёстная проверка шести систем</h2>
+          <p class="sec-sub" data-i18n="synSub">Одной системе легко не поверить. Но когда 4–6 независимых традиций указывают на одну и ту же черту или точку трения — картина становится предельно честной.</p>
+        </div>
+      </div>
+
+      <div class="synth-grid">
+        <div class="synth-card">
+          <h3 data-i18n="synProsHead">Где системы сошлись в опорах</h3>
+          <div class="synth-item">
+            <strong data-i18n="pro1t">Глубокое родство умов и темпа</strong>
+            <p data-i18n="pro1p">Общая потребность в смысле, тишине и честности — рядом не нужно притворяться и играть роли.</p>
+            <span class="sys-tag">HD 61–24 · Нумерология 7+7 · Джйотиш 5/5</span>
+          </div>
+          <div class="synth-item">
+            <strong data-i18n="pro2t">Притяжение и взаимное усиление</strong>
+            <p data-i18n="pro2p">Сильный чувственный заряд и редкое дополнение: один зажигает старт, второй удерживает качество.</p>
+            <span class="sys-tag">HD 32–54 · Ба-Цзы 卯戌 · Нади 8/8</span>
+          </div>
+        </div>
+
+        <div class="synth-card warn">
+          <h3 data-i18n="synConsHead">Где важна осознанность (честно)</h3>
+          <div class="synth-item">
+            <strong data-i18n="con1t">Разная батарейка и риск перегруза</strong>
+            <p data-i18n="con1p">Высокий темп партнёра заражает — без личного отдыха легко незаметно выгореть.</p>
+            <span class="sys-tag">HD 7/2 vs 2/7 · Ба-Цзы избыток Земли</span>
+          </div>
+          <div class="synth-item">
+            <strong data-i18n="con2t">Острые углы в спорах</strong>
+            <p data-i18n="con2p">Оба способны точно и резко резать словом либо молча закрываться при стрессе.</p>
+            <span class="sys-tag">HD Компромисс 19–49 · Два Металла · Квадрат Сатурна</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="locked-teaser">
+        <div>
+          <strong style="font-size:14.5px" data-i18n="lockTitle">5 практических правил для вашей пары + разбор по сферам</strong>
+          <p data-i18n="lockSub">Как договариваться в конфликте, распределять быт и беречь энергию друг друга — открывается в полной карте пары.</p>
+        </div>
+        <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="lockBtn">Посмотреть тарифы</a>
+      </div>
+    </section>
+
+    <!-- GIFT & PDF SCENARIO -->
+    <section class="section" id="gift">
+      <div class="gift-banner">
+        <div>
+          <div class="sec-kicker" data-i18n="giftKicker">Сценарий подарка</div>
+          <h2 data-i18n="giftTitle">Разбор, который хочется сохранить и подарить</h2>
+          <p class="sec-sub" style="margin-bottom:14px" data-i18n="giftSub">
+            Соберите карту о близком человеке или о вашей паре и отправьте красивой персональной страницей по закрытой ссылке. Плюс аккуратный PDF-буклет и вертикальные карточки для Telegram и Stories.
+          </p>
+          <a href="#top" class="btn btn-ghost btn-sm" id="jumpGift" data-i18n="giftCta">Попробовать режим подарка</a>
+        </div>
+        <div class="booklet-mock">
+          <div class="booklet-top">
+            <span>ETERA · EDITION</span>
+            <span>6 SYSTEMS</span>
+          </div>
+          <div class="booklet-title" data-i18n="bookTitle">Персональная карта &amp; совместимость пары</div>
+          <div class="booklet-meta">
+            <span data-i18n="bookMeta1">Интерактивная ссылка + PDF</span>
+            <span>18 стр.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="priceKicker">Прозрачный доступ</div>
+          <h2 data-i18n="priceTitle">Без скрытых подписок — платите один раз</h2>
+          <p class="sec-sub" data-i18n="priceSub">Сначала посмотрите свои карты бесплатно. Оплачивайте только если захотите кликать детали и скачать полный разбор.</p>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <div class="price-name"><span data-i18n="p1Name">Базовый</span></div>
+            <div class="price-val" data-i18n="p1Val">0 ₽ <small>/ навсегда</small></div>
+            <ul class="price-list">
+              <li data-i18n="p1f1">Расчёт и визуальные карты всех 6 систем</li>
+              <li data-i18n="p1f2">Базовый паспорт (Тип, Профиль, Большая тройка, Аркан)</li>
+              <li data-i18n="p1f3">Общий индекс совместимости пары + 3 главных тизера</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn btn-ghost btn-sm" data-i18n="p1Btn">Рассчитать бесплатно</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="price-name"><span data-i18n="p2Name">Личная карта</span></div>
+            <div class="price-val" data-i18n="p2Val">690 ₽ <small>/ разово</small></div>
+            <ul class="price-list">
+              <li data-i18n="p2f1">Клики по всем центрам, каналам, планетам, арканам и столпам</li>
+              <li data-i18n="p2f2">Сводный портрет: где сошлись все 6 систем</li>
+              <li data-i18n="p2f3">Красивый PDF-буклет + ключ доступа без регистрации</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn btn-ghost btn-sm" data-i18n="p2Btn">Открыть личную карту</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <div class="price-name">
+              <span data-i18n="p3Name">Пара + Подарок</span>
+              <span class="hint-chip" data-i18n="p3Pop">Хит</span>
+            </div>
+            <div class="price-val" data-i18n="p3Val">990 ₽ <small>/ разово</small></div>
+            <ul class="price-list">
+              <li data-i18n="p3f1">Обе личные карты + все 6 систем совместимости</li>
+              <li data-i18n="p3f2">Кросс-синтез: 5 опор, 5 зон риска и 5 правил для пары</li>
+              <li data-i18n="p3f3">Подарочная ссылка-открытка + PDF + карточки для Stories</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn btn-primary btn-sm" data-i18n="p3Btn">Собрать разбор пары</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & PRIVACY -->
+    <section class="section">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <b data-i18n="tr1t">Приватность по умолчанию</b>
+          <p data-i18n="tr1p">Не требуем почту, телефон или паспорт. Ваши карты хранятся локально у вас в браузере, а доступ к покупкам работает по анонимному ключу.</p>
+        </div>
+        <div class="trust-item">
+          <b data-i18n="tr2t">Математика, а не генератор фраз</b>
+          <p data-i18n="tr2p">Положения планет считаются на эфемеридах точности NASA JPL DE440 с исторической базой часовых поясов и предупреждением о пограничном времени.</p>
+        </div>
+        <div class="trust-item">
+          <b data-i18n="tr3t">Честный тон без фатализма</b>
+          <p data-i18n="tr3p">Карты не выносят приговоров — это удобный инструмент саморефлексии и живого разговора с собой или партнёром.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong style="color:var(--ink)">ETERA</strong> · <span data-i18n="footTag">Открывай свои грани</span></div>
+      <div data-i18n="footDisc">Информационно-развлекательный сервис самопознания. Независимый проект (не аффилирован с Jovian Archive). Геоданные: GeoNames (CC BY 4.0).</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const shell = document.getElementById('shell');
+  let currentLang = 'ru';
+  let currentSys = 'hd';
+  let currentNode = 'hd-spark';
+
+  const paletteNotes = {
+    ru: {
+      alabaster: '01 Алебастр (рекомендую) — тёплая журнально-бумажная палитра и терракота: воздух, ясность и ноль «эзотерического» шума.',
+      sage: '02 Шалфей и Лён — спокойный скандинавский баланс, мягкая зелень и ощущение психологической опоры.',
+      obsidian: '03 Обсидиан и Шёлк — сдержанная тёмная тема с тёплым шампанским акцентом (без неонового фиолетового космоса).',
+      quartz: '04 Кварц и Роза — тёплая тактильная подарочная палитра, ближе к романтике и теме совместимости.'
+    },
+    en: {
+      alabaster: '01 Alabaster (recommended) — warm editorial paper palette with terracotta accents: airy, clear, zero esoteric clichés.',
+      sage: '02 Sage & Linen — calm Nordic balance with muted botanical tones and grounded clarity.',
+      obsidian: '03 Obsidian & Silk — quiet evening dark theme with warm champagne gold (no neon purple space tropes).',
+      quartz: '04 Quartz & Rose — tactile gift-oriented editorial tone leaning into romance and compatibility.'
+    }
+  };
+
+  const i18n = {
+    ru: {
+      labTitle: 'Концепт визуала',
+      palAlabaster: '01 Алебастр', palSage: '02 Шалфей', palObsidian: '03 Обсидиан', palQuartz: '04 Кварц',
+      navMaps: '6 систем', navPair: 'Совместимость', navGift: 'В подарок', navPrice: 'Тарифы', navCta: 'Открыть демо',
+      heroBadge: '6 систем самопознания · без регистрации',
+      heroTitle: 'Открывай свои грани — на понятном языке.',
+      heroLead: 'Введите дату, время и город рождения. Etera сделает точный астрономический расчёт сразу по шести системам, переведёт сложные схемы в честный портрет вас или вашей пары — и покажет точки, где все системы независимо сошлись.',
+      fact1: 'Точность уровня NASA JPL', fact2: 'Исторические часовые пояса', fact3: 'Без аккаунта и хранения ПДн',
+      modeSelf: 'Для себя', modePair: 'Совместимость', modeGift: 'В подарок',
+      giftHint: 'Создадим персональную страницу-открытку по закрытой ссылке и аккуратный PDF — идеально для свидания или тёплого подарка.',
+      personA: 'Первая карта', personB: 'Вторая карта (партнёр)', noNameReq: 'имя по желанию',
+      lblDate: 'Дата рождения', lblTime: 'Время', lblCity: 'Город рождения', lblUnknown: 'Не знаю точное время рождения',
+      calcBtn: 'Показать базовую карту бесплатно', calcNote: 'Базовые карты всех 6 систем — бесплатно и без регистрации.',
+      demoKicker: 'Интерактивный разбор', demoTitle: 'Нажимайте на элементы карты — без заумных формул',
+      demoSub: 'Базовая структура открыта сразу. Детальный разбор каждого центра, канала, аспекта и точки трения пары раскрывается по клику.',
+      tabHD: 'Human Design', tabMatrix: 'Матрица Судьбы', tabAstro: 'Западная астрология', tabEast: 'Ба-Цзы · Джйотиш · Числа',
+      clickHint: 'Кликабельно', timeCheck: 'Проверка времени: ±5 мин меняет профиль 2/5 → 3/5',
+      lblStrength: 'В ресурсе', lblRisk: 'Точка внимания',
+      pYear: 'Год', pMonth: 'Месяц', pDay: 'День · Я', pHour: 'Час',
+      jLabel: 'Джйотиш · Аштакута', jSub: 'Нади 8/8 · Гана 6/6 · Майтри 5/5',
+      nLabel: 'Нумерология · Психоматрица', nSub: 'Число пути 7 + Число партнёра 7 · редкий резонанс',
+      synKicker: 'Главное отличие Etera', synTitle: 'Не один расчёт, а перекрёстная проверка шести систем',
+      synSub: 'Одной системе легко не поверить. Но когда 4–6 независимых традиций указывают на одну и ту же черту или точку трения — картина становится предельно честной.',
+      synProsHead: 'Где системы сошлись в опорах', synConsHead: 'Где важна осознанность (честно)',
+      pro1t: 'Глубокое родство умов и темпа', pro1p: 'Общая потребность в смысле, тишине и честности — рядом не нужно притворяться и играть роли.',
+      pro2t: 'Притяжение и взаимное усиление', pro2p: 'Сильный чувственный заряд и редкое дополнение: один зажигает старт, второй удерживает качество.',
+      con1t: 'Разная батарейка и риск перегруза', con1p: 'Высокий темп партнёра заражает — без личного отдыха легко незаметно выгореть.',
+      con2t: 'Острые углы в спорах', con2p: 'Оба способны точно и резко резать словом либо молча закрываться при стрессе.',
+      lockTitle: '5 практических правил для вашей пары + разбор по сферам',
+      lockSub: 'Как договариваться в конфликте, распределять быт и беречь энергию друг друга — открывается в полной карте пары.',
+      lockBtn: 'Посмотреть тарифы',
+      giftKicker: 'Сценарий подарка', giftTitle: 'Разбор, который хочется сохранить и подарить',
+      giftSub: 'Соберите карту о близком человеке или о вашей паре и отправьте красивой персональной страницей по закрытой ссылке. Плюс аккуратный PDF-буклет и вертикальные карточки для Telegram и Stories.',
+      giftCta: 'Попробовать режим подарка', bookTitle: 'Персональная карта & совместимость пары', bookMeta1: 'Интерактивная ссылка + PDF',
+      priceKicker: 'Прозрачный доступ', priceTitle: 'Без скрытых подписок — платите один раз',
+      priceSub: 'Сначала посмотрите свои карты бесплатно. Оплачивайте только если захотите кликать детали и скачать полный разбор.',
+      p1Name: 'Базовый', p1Val: '0 ₽ <small>/ навсегда</small>', p1f1: 'Расчёт и визуальные карты всех 6 систем', p1f2: 'Базовый паспорт (Тип, Профиль, Большая тройка, Аркан)', p1f3: 'Общий индекс совместимости пары + 3 главных тизера', p1Btn: 'Рассчитать бесплатно',
+      p2Name: 'Личная карта', p2Val: '690 ₽ <small>/ разово</small>', p2f1: 'Клики по всем центрам, каналам, планетам, арканам и столпам', p2f2: 'Сводный портрет: где сошлись все 6 систем', p2f3: 'Красивый PDF-буклет + ключ доступа без регистрации', p2Btn: 'Открыть личную карту',
+      p3Name: 'Пара + Подарок', p3Pop: 'Хит', p3Val: '990 ₽ <small>/ разово</small>', p3f1: 'Обе личные карты + все 6 систем совместимости', p3f2: 'Кросс-синтез: 5 опор, 5 зон риска и 5 правил для пары', p3f3: 'Подарочная ссылка-открытка + PDF + карточки для Stories', p3Btn: 'Собрать разбор пары',
+      tr1t: 'Приватность по умолчанию', tr1p: 'Не требуем почту, телефон или паспорт. Ваши карты хранятся локально у вас в браузере, а доступ к покупкам работает по анонимному ключу.',
+      tr2t: 'Математика, а не генератор фраз', tr2p: 'Положения планет считаются на эфемеридах точности NASA JPL DE440 с исторической базой часовых поясов и предупреждением о пограничном времени.',
+      tr3t: 'Честный тон без фатализма', tr3p: 'Карты не выносят приговоров — это удобный инструмент саморефлексии и живого разговора с собой или партнёром.',
+      footTag: 'Открывай свои грани',
+      footDisc: 'Информационно-развлекательный сервис самопознания. Независимый проект (не аффилирован с Jovian Archive). Геоданные: GeoNames (CC BY 4.0).'
+    },
+    en: {
+      labTitle: 'Visual Concept',
+      palAlabaster: '01 Alabaster', palSage: '02 Sage', palObsidian: '03 Obsidian', palQuartz: '04 Quartz',
+      navMaps: '6 Systems', navPair: 'Compatibility', navGift: 'Gift Mode', navPrice: 'Pricing', navCta: 'Try Demo',
+      heroBadge: '6 self-discovery frameworks · no signup',
+      heroTitle: 'Reveal every facet—in clear human language.',
+      heroLead: 'Enter birth date, time, and city. Etera runs astronomical calculations across six independent frameworks, turns complex charts into honest insight for you or your relationship, and surfaces where all six systems agree.',
+      fact1: 'NASA JPL-grade precision', fact2: 'Historical timezone lookup', fact3: 'No account or PII storage',
+      modeSelf: 'Just Me', modePair: 'Compatibility', modeGift: 'As a Gift',
+      giftHint: 'Generate a private interactive gift page and print-ready PDF booklet—thoughtful for a date, anniversary, or close friend.',
+      personA: 'First Chart', personB: 'Second Chart (Partner)', noNameReq: 'name optional',
+      lblDate: 'Birth Date', lblTime: 'Time', lblCity: 'Birth City', lblUnknown: 'I don’t know the exact birth time',
+      calcBtn: 'View Free Base Chart', calcNote: 'Base visuals across all 6 frameworks are free, with no account.',
+      demoKicker: 'Interactive Reading', demoTitle: 'Tap any element on the chart—zero jargon',
+      demoSub: 'Your core geometry is free to explore. Click any center, channel, planet, arcana, or friction point to reveal practical depth.',
+      tabHD: 'Human Design', tabMatrix: 'Destiny Matrix', tabAstro: 'Western Astrology', tabEast: 'BaZi · Jyotish · Numbers',
+      clickHint: 'Interactive', timeCheck: 'Sensitivity check: ±5 min shifts profile 2/5 → 3/5',
+      lblStrength: 'At Its Best', lblRisk: 'Watch Out For',
+      pYear: 'Year', pMonth: 'Month', pDay: 'Day · Self', pHour: 'Hour',
+      jLabel: 'Jyotish · Ashtakoota', jSub: 'Nadi 8/8 · Gana 6/6 · Maitri 5/5',
+      nLabel: 'Numerology · Psychomatrix', nSub: 'Life Path 7 + Partner 7 · rare mental resonance',
+      synKicker: 'Why Etera Is Different', synTitle: 'Cross-verified across six independent traditions',
+      synSub: 'One chart is easy to second-guess. When 4 to 6 unrelated systems highlight the exact same strength or tension, you get real clarity.',
+      synProsHead: 'Where systems align on strengths', synConsHead: 'Where awareness matters (honestly)',
+      pro1t: 'Shared depth and mental wavelength', pro1p: 'Mutual respect for honesty, meaning, and quiet space—no need to perform.',
+      pro2t: 'Magnetic spark and role complementarity', pro2p: 'Strong chemistry paired with a rare balance: one initiates momentum, the other refines quality.',
+      con1t: 'Different energy batteries', con1p: 'Matching a faster partner’s pace without solo recovery can quietly trigger burnout.',
+      con2t: 'Sharp edges during conflict', con2p: 'Both can cut sharply with logic or retreat into silence under stress.',
+      lockTitle: '5 practical relationship rules + life-area breakdown',
+      lockSub: 'How to navigate tension, routines, and personal space together—unlocked in the full couple report.',
+      lockBtn: 'See Pricing',
+      giftKicker: 'Gift Experience', giftTitle: 'A reading worth keeping and sharing',
+      giftSub: 'Create a personal or couple map and share it as an interactive keepsake link—complete with a clean PDF booklet and 9:16 story cards.',
+      giftCta: 'Try Gift Mode', bookTitle: 'Personal Facets & Couple Compatibility', bookMeta1: 'Interactive link + PDF',
+      priceKicker: 'Simple Access', priceTitle: 'No sneaky subscriptions—pay once',
+      priceSub: 'Explore your visual maps for free first. Unlock deep click-to-read breakdowns only if it resonates.',
+      p1Name: 'Core', p1Val: '$0 <small>/ forever</small>', p1f1: 'Precision charts across all 6 systems', p1f2: 'Base passport (Type, Profile, Big Three, Core Arcana)', p1f3: 'Overall couple score + 3 high-signal teasers', p1Btn: 'Calculate Free',
+      p2Name: 'Solo Deep Dive', p2Val: '$9 <small>/ one-time</small>', p2f1: 'Interactive click readings for every gate, planet, arcana & pillar', p2f2: 'Cross-system synthesis of your core traits', p2f3: 'Clean PDF booklet + anonymous Access Pass', p2Btn: 'Unlock Solo Map',
+      p3Name: 'Couple + Gift', p3Pop: 'Popular', p3Val: '$14 <small>/ one-time</small>', p3f1: 'Both solo maps + all 6 compatibility layers', p3f2: 'Synthesis: 5 anchors, 5 friction points & 5 couple rules', p3f3: 'Private gift page + PDF booklet + share cards', p3Btn: 'Unlock Couple Map',
+      tr1t: 'Private by architecture', tr1p: 'No email or profile wall. Saved charts live locally in your browser; purchases unlock with an anonymous Access Pass.',
+      tr2t: 'Real math, not generic horoscopes', tr2p: 'Computed with NASA JPL DE440-grade ephemeris, historical DST timezones, and boundary-time warnings.',
+      tr3t: 'Grounded, human tone', tr3p: 'Charts are a mirror for self-reflection and honest conversation—never rigid destiny or fear-mongering.',
+      footTag: 'Reveal every facet',
+      footDisc: 'Self-discovery & entertainment platform. Independent software (not affiliated with Jovian Archive). Geodata: GeoNames (CC BY 4.0).'
+    }
+  };
+
+  const nodesData = {
+    hd: {
+      label: { ru: 'Human Design · Композит пары (8–1)', en: 'Human Design · Composite (8–1)' },
+      items: {
+        'hd-spark': {
+          chip: { ru: '⚡ 32–54 Искра', en: '⚡ 32–54 Spark' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'HD · Электромагнит', en: 'HD · Electromagnetic' },
+          title: { ru: 'Канал 32–54 · Ось трансформации', en: 'Channel 32–54 · Axis of Ambition' },
+          meta: { ru: 'Парные ворота на главных Солнцах пары (шанс 1 из 64)', en: 'Paired Sun gates across both charts (1 in 64)' },
+          body: { ru: 'Один даёт импульс роста и азарт старта (54), второй — чутьё, что из этого жизнеспособно и стоит довести до результата (32). Вместе вы ощутимо расширяете масштаб друг друга.', en: 'One sparks drive and ambitious beginnings (54), while the other senses what will last and sees cycles through (32). Together you expand each other’s reach.' },
+          plus: { ru: 'Сильная командная тяга: идеи не зависают, а обретают форму и деньги.', en: 'Real co-creation momentum: ideas turn into tangible outcomes.' },
+          minus: { ru: 'В усталости напор одного может давить на ритм второго — важны паузы.', en: 'Under stress, pushing too hard creates friction—pacing matters.' }
+        },
+        'hd-emo': {
+          chip: { ru: 'Компромисс 19–49', en: 'Compromise 19–49' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'HD · Точка трения', en: 'HD · Friction Point' },
+          title: { ru: 'Канал 19–49 · Правила близости', en: 'Channel 19–49 · Terms of Intimacy' },
+          meta: { ru: 'Эмоциональный центр · компромиссный канал', en: 'Solar Plexus · compromise channel' },
+          body: { ru: 'У одного партнёра канал целиком, у второго — только половина. Эмоциональный тон и правила близости чаще задаёт владелец канала; второму важно не замалчивать свои границы ради мира.', en: 'One partner holds the full channel while the other holds one gate. Emotional tone naturally tilts one way—speaking boundaries openly prevents silent resentment.' },
+          plus: { ru: 'Глубокая чуткость, тепло и умение заботиться о «своих».', en: 'Deep emotional sensitivity, warmth, and loyalty.' },
+          minus: { ru: 'Накопленное терпение может внезапно смениться резким холодом.', en: 'Swallowing discomfort can turn into abrupt withdrawal.' }
+        },
+        'hd-throat': {
+          chip: { ru: 'Открытое Горло', en: 'Open Throat' },
+          tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
+          code: { ru: 'HD · Единственное «окно»', en: 'HD · Only Open Center' },
+          title: { ru: 'Открытое Горло в композите', en: 'Undefined Throat in Composite' },
+          meta: { ru: 'Связь 8–1: 8 центров закрыты, 1 открыт', en: '8–1 connection: 8 defined, 1 open' },
+          body: { ru: 'Вдвоём вам не нужно заполнять тишину болтовнёй — рядом много энергии, но важные вещи стоит проговаривать вслух, а не ждать, что партнёр «сам догадается».', en: 'Silence feels natural together, yet unspoken assumptions build quickly—clear, direct words unlock the whole bond.' },
+          plus: { ru: 'Комфортная тишина и отсутствие поверхностной суеты.', en: 'Effortless silence without forced small talk.' },
+          minus: { ru: 'Риск невысказанных ожиданий в ключевых вопросах.', en: 'Risk of leaving important agreements unsaid.' }
+        },
+        'hd-mind': {
+          chip: { ru: 'Канал 64–47', en: 'Channel 64–47' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'HD · Абстрактный ум', en: 'HD · Abstract Mind' },
+          title: { ru: 'Канал 64–47 · Озарение из хаоса', en: 'Channel 64–47 · Synthesis From Chaos' },
+          meta: { ru: 'Теменной → Аджна · ассоциативное мышление', en: 'Head → Ajna · associative processing' },
+          body: { ru: 'Мозг собирает разрозненные образы в фоне и выдаёт цельное решение неожиданно — на прогулке или за рулём. Дожимать ответ силой бесполезно: лучше переключиться.', en: 'Your mind connects scattered impressions in the background and delivers sudden clarity once you stop forcing an answer.' },
+          plus: { ru: 'Нестандартные ходы и умение видеть суть сложных систем.', en: 'Original synthesis and sharp pattern recognition.' },
+          minus: { ru: 'Ментальная тревога «нужно понять всё прямо сейчас».', en: 'Mental pressure to solve everything immediately.' }
+        }
+      }
+    },
+    matrix: {
+      label: { ru: 'Матрица Судьбы · 22 Аркана', en: 'Destiny Matrix · 22 Arcana' },
+      items: {
+        'mx-core': {
+          chip: { ru: 'Центр · 7 Аркан', en: 'Core · Arcana 7' },
+          tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
+          code: { ru: 'Матрица · Зона комфорта', en: 'Matrix · Core Zone' },
+          title: { ru: '7 Аркан · Вектор и движение', en: 'Arcana 7 · Momentum & Direction' },
+          meta: { ru: 'Центральная энергия личности (работает даже без времени рождения)', en: 'Central personality energy (works without exact birth time)' },
+          body: { ru: 'Внутренний двигатель включается, когда перед вами есть ясная цель и ощущение движения. Застой и рутина без горизонта мгновенно гасят ресурс.', en: 'Your drive switches on when you have a clear target and forward motion. Stagnation drains you faster than hard work.' },
+          plus: { ru: 'Лидерство, смелость прокладывать свой маршрут, скорость.', en: 'Initiative, courage to chart your own path, momentum.' },
+          minus: { ru: 'Воинственность из усталости и распыление на 5 целей сразу.', en: 'Forcing outcomes or splitting focus across five tracks.' }
+        },
+        'mx-love': {
+          chip: { ru: 'Любовь · 6 Аркан', en: 'Love · Arcana 6' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Матрица · Линия отношений', en: 'Matrix · Relationship Line' },
+          title: { ru: '6 Аркан · Выбор сердцем', en: 'Arcana 6 · Conscious Choice' },
+          meta: { ru: 'Точка входа в зрелое партнёрство', en: 'Key to mature partnership' },
+          body: { ru: 'Отношения держатся на искреннем выборе и эстетике контакта, а не на долге. Главный урок — видеть живого человека, а не идеальный образ в голове.', en: 'Relationships thrive on genuine choice and warmth—not obligation. The growth edge is loving the real person rather than a projection.' },
+          plus: { ru: 'Теплота, вкус к красивым моментам, глубокое принятие.', en: 'Warmth, shared beauty, heartfelt loyalty.' },
+          minus: { ru: 'Качели сомнений и завышенная планка к идеалу.', en: 'Second-guessing and perfectionist expectations.' }
+        },
+        'mx-money': {
+          chip: { ru: 'Финансы · 10 Аркан', en: 'Money · Arcana 10' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Матрица · Канал финансов', en: 'Matrix · Abundance Line' },
+          title: { ru: '10 Аркан · Доход через поток и команду', en: 'Arcana 10 · Flow & Leverage' },
+          meta: { ru: 'Как деньги приходят легче всего', en: 'Natural wealth mechanics' },
+          body: { ru: 'Деньги приходят через гибкие проекты, нужных людей и смелые окна возможностей — тяжёлый однообразный труд «из-под палки» даёт минимальную отдачу.', en: 'Income scales through smart timing, partnerships, and leverage—rigid grinding produces the smallest return.' },
+          plus: { ru: 'Чутьё на удачный момент и лёгкий масштаб через людей.', en: 'Sharp timing and effortless leverage via trusted allies.' },
+          minus: { ru: 'Страх перемен и застревание в нелюбимой рутине.', en: 'Staying stuck in draining routines out of inertia.' }
+        },
+        'mx-karma': {
+          chip: { ru: 'Хвост · 16 Аркан', en: 'Tail · Arcana 16' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Матрица · Кармическая задача', en: 'Matrix · Growth Edge' },
+          title: { ru: '16 Аркан · Обновление без разрушения', en: 'Arcana 16 · Rebuild Without Burning' },
+          meta: { ru: 'Повторяющийся сценарий перестройки', en: 'Recurring transformation pattern' },
+          body: { ru: 'Когда старая конструкция тесна, вы склонны дожидаться кризиса, чтобы снести всё разом. Зрелый путь — менять формат осознанно, не доводя до взрыва.', en: 'When a chapter outgrows you, waiting until a crisis forces a reset is the trap. Conscious redesign beats sudden rupture.' },
+          plus: { ru: 'Редкая стойкость и способность собирать жизнь на новом уровне.', en: 'Resilience and ability to rebuild stronger than before.' },
+          minus: { ru: 'Резкие обрывы и эмоциональные «пожары» при затянутом терпении.', en: 'Abrupt burnouts after tolerating misalignment too long.' }
+        }
+      }
+    },
+    astro: {
+      label: { ru: 'Западная астрология · Синастрия', en: 'Western Astrology · Synastry' },
+      items: {
+        'as-sun': {
+          chip: { ru: '☉ Солнце / Венера', en: '☉ Sun / Venus' },
+          tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
+          code: { ru: 'Астрология · Большая тройка', en: 'Astrology · Big Three' },
+          title: { ru: 'Солнце в Весах · Луна в Овне · ASC Лев', en: 'Libra Sun · Aries Moon · Leo Rising' },
+          meta: { ru: 'Тропический зодиак · расчёт по эфемеридам DE440', en: 'Tropical zodiac · DE440 ephemeris precision' },
+          body: { ru: 'Мягкая дипломатичная подача снаружи и прямой, смелый, огненный характер внутри. Важно равноправное партнёрство, где уважают ваш вкус и самостоятельность.', en: 'Graceful diplomacy on the outside paired with a bold, fiery emotional core. You thrive in equal partnerships with mutual respect.' },
+          plus: { ru: 'Харизма, эстетический вкус, честность и живой драйв.', en: 'Warm presence, taste, candor, and vitality.' },
+          minus: { ru: 'Внутренний конфликт между «быть дипломатом» и «рубить правду».', en: 'Tension between keeping harmony and speaking bluntly.' }
+        },
+        'as-trine': {
+          chip: { ru: '☉ △ ♃ Гармония', en: '☉ △ ♃ Trine' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Синастрия · Точный аспект (орб 0.3°)', en: 'Synastry · Tight Aspect (0.3° orb)' },
+          title: { ru: 'Солнце в гармонии с Юпитером партнёра', en: 'Sun Harmonizing With Partner’s Jupiter' },
+          meta: { ru: 'Классический аспект роста, путешествий и доверия', en: 'Classic signature of mutual expansion & trust' },
+          body: { ru: 'Рядом с этим человеком мир становится шире: хочется планировать поездки, пробовать новое, смеяться и верить в масштабные идеи.', en: 'Life feels bigger together—easy optimism, shared horizons, travel plans, and genuine encouragement.' },
+          plus: { ru: 'Лёгкость в планах, взаимная вера и вдохновение.', en: 'Shared optimism, big ideas, and uplifting energy.' },
+          minus: { ru: 'Обещания на подъёме, которые потом важно подкреплять планом.', en: 'Overpromising on highs without grounding the details.' }
+        },
+        'as-square': {
+          chip: { ru: '♄ □ ☉ Квадрат', en: '♄ □ ☉ Square' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Синастрия · Точка роста (орб 0.1°)', en: 'Synastry · Growth Edge (0.1° orb)' },
+          title: { ru: 'Точный квадрат Сатурна к Солнцу', en: 'Exact Saturn Square Sun' },
+          meta: { ru: 'Проверка отношений на взрослость и честные границы', en: 'A real test of maturity and clear boundaries' },
+          body: { ru: 'Сильный «клей» и одновременно высокая планка: партнёр невольно подсвечивает зоны, где не хватает дисциплины. Работает отлично, если не скатываться в критику и контроль.', en: 'Creates serious staying power alongside high standards. Works beautifully when framed as honest support rather than criticism.' },
+          plus: { ru: 'Укрепляет характер и переводит пару в зрелый формат.', en: 'Builds real commitment and personal maturity.' },
+          minus: { ru: 'Ощущение оценки, давления или сопротивления в быту.', en: 'Feeling judged or pressured if criticism replaces empathy.' }
+        }
+      }
+    },
+    east: {
+      label: { ru: 'Ба-Цзы · Джйотиш · Нумерология', en: 'BaZi · Jyotish · Numerology' },
+      items: {
+        'ea-bazi': {
+          chip: { ru: 'Ба-Цзы · 辛卯', en: 'BaZi · 辛卯' },
+          tier: { ru: 'Детальный разбор · Pro', en: 'Deep Reading · Pro', pro: true },
+          code: { ru: 'Ба-Цзы · Слияние Домов Брака', en: 'BaZi · Marriage Palace Harmony' },
+          title: { ru: 'Металл Инь 辛 на Кролике + слияние 卯戌', en: 'Yin Metal 辛 on Rabbit + 卯戌 Fusion' },
+          meta: { ru: 'Учтено истинное солнечное время рождения', en: 'Calculated with True Solar Time' },
+          body: { ru: 'Ювелирный Металл с высокой планкой вкуса и ценности. В паре срабатывает классическое слияние «Шесть Гармоний» (шанс 1 из 12) — сильное притяжение, которому важно давать движение и воздух.', en: 'Refined Yin Metal with high aesthetic standards. In compatibility, the Six Harmonies fusion sparks natural magnetism—just avoid heavy routine.' },
+          plus: { ru: 'Сильное романтическое притяжение и взаимное усиление.', en: 'Natural romantic pull and elemental balance.' },
+          minus: { ru: 'Два Металла в ссоре режут словом; избыток Земли тянет в застой.', en: 'Sharp words in conflict; excess Earth invites inertia.' }
+        },
+        'ea-jyotish': {
+          chip: { ru: 'Джйотиш · 26/36', en: 'Jyotish · 26/36' },
+          tier: { ru: 'Базовый + Pro', en: 'Core + Pro', pro: false },
+          code: { ru: 'Джйотиш · Аштакута Милан', en: 'Jyotish · Ashtakoota Match' },
+          title: { ru: '26 из 36 баллов · Сидерический Lahiri', en: '26 / 36 Score · Sidereal Lahiri' },
+          meta: { ru: 'Нади 8/8 · Гана 6/6 · Граха Майтри 5/5 · Тара 3/3', en: 'Nadi 8/8 · Gana 6/6 · Graha Maitri 5/5 · Tara 3/3' },
+          body: { ru: 'Высокий уровень биологической химии и совпадения базовых ценностей. В полной карте показаны все 8 шкал, накшатры Луны/Венеры и нюансы 7-го дома.', en: 'Strong biological chemistry and aligned values. Full reading unpacks all 8 kootas, lunar nakshatras, and 7th-house dynamics.' },
+          plus: { ru: 'Максимум по химии (Нади 8/8) и дружбе умов (5/5).', en: 'Top marks for chemistry (Nadi 8/8) and mental friendship.' },
+          minus: { ru: 'Разный способ проживать кризисы — важно не заражать друг друга спадом.', en: 'Different crisis styles—protect each other during low moods.' }
+        },
+        'ea-num': {
+          chip: { ru: 'Числа · 7 + 7', en: 'Numbers · 7 + 7' },
+          tier: { ru: 'Базовый слой · Бесплатно', en: 'Core Layer · Free', pro: false },
+          code: { ru: 'Нумерология · Психоматрица', en: 'Numerology · Psychomatrix' },
+          title: { ru: 'Совпадение Числа Души 7 + 7', en: 'Matching Soul Number 7 + 7' },
+          meta: { ru: 'Вероятность совпадения ~11% · работает без времени рождения', en: '~11% match probability · works without birth time' },
+          body: { ru: 'Оба стремятся к сути, ценят глубину и уважают личное пространство. Риск двух Семёрок — «прокручивать» диалог в голове быстрее, чем сказать друг другу прямо.', en: 'Both seek depth, truth, and personal breathing room. The only trap: overthinking a conversation internally instead of voicing it.' },
+          plus: { ru: 'Понимание с полуслова и отсутствие поверхностной фальши.', en: 'Intuitive understanding with zero superficial drama.' },
+          minus: { ru: 'При стрессе оба могут одновременно уйти в тишину.', en: 'Under stress, both may retreat into silence at once.' }
+        }
+      }
+    }
+  };
+
+  function applyLang() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = i18n[currentLang][key];
+      if (val !== undefined) el.innerHTML = val;
+    });
+    const pal = shell.getAttribute('data-palette');
+    document.getElementById('paletteNote').textContent = paletteNotes[currentLang][pal];
+    renderInspector();
+  }
+
+  function renderInspector() {
+    const sys = nodesData[currentSys];
+    document.getElementById('mapLabel').textContent = sys.label[currentLang];
+    const item = sys.items[currentNode] || Object.values(sys.items)[0];
+    const tierEl = document.getElementById('inspTier');
+    tierEl.textContent = item.tier[currentLang];
+    tierEl.className = 'tier-badge ' + (item.tier.pro ? 'tier-pro' : 'tier-free');
+    document.getElementById('inspCode').textContent = item.code[currentLang];
+    document.getElementById('inspTitle').textContent = item.title[currentLang];
+    document.getElementById('inspMeta').textContent = item.meta[currentLang];
+    document.getElementById('inspBody').textContent = item.body[currentLang];
+    document.getElementById('inspPlus').textContent = item.plus[currentLang];
+    document.getElementById('inspMinus').textContent = item.minus[currentLang];
+
+    const quick = document.getElementById('quickNodes');
+    quick.innerHTML = '';
+    Object.entries(sys.items).forEach(([id, data]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node-chip' + (id === currentNode ? ' active' : '');
+      b.textContent = data.chip[currentLang];
+      b.addEventListener('click', () => selectNode(id));
+      quick.appendChild(b);
+    });
+
+    document.querySelectorAll('.clickable-node, .pillar-btn').forEach(el => {
+      const id = el.getAttribute('data-node');
+      el.classList.toggle('selected-node', id === currentNode);
+      if (el.classList.contains('pillar-btn')) {
+        el.classList.toggle('active', id === currentNode);
+      }
+    });
+  }
+
+  function selectSystem(sysKey) {
+    currentSys = sysKey;
+    currentNode = Object.keys(nodesData[sysKey].items)[0];
+    document.querySelectorAll('.sys-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-sys') === sysKey);
+    });
+    ['hd', 'matrix', 'astro', 'east'].forEach(k => {
+      const el = document.getElementById('svg-' + k);
+      el.style.display = k === sysKey ? (k === 'east' ? 'flex' : 'block') : 'none';
+    });
+    renderInspector();
+  }
+
+  function selectNode(nodeId) {
+    currentNode = nodeId;
+    renderInspector();
+  }
+
+  // Palette buttons
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pal = btn.getAttribute('data-set-palette');
+      shell.setAttribute('data-palette', pal);
+      document.querySelectorAll('[data-set-palette]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('paletteNote').textContent = paletteNotes[currentLang][pal];
+    });
+  });
+
+  // Language buttons
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentLang = btn.getAttribute('data-set-lang');
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+      applyLang();
+    });
+  });
+
+  // Form mode tabs
+  function setMode(mode) {
+    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
+    document.getElementById('partnerBlock').classList.toggle('visible', mode === 'pair' || mode === 'gift');
+    document.getElementById('giftNote').classList.toggle('visible', mode === 'gift');
+  }
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
+  });
+  document.getElementById('jumpGift').addEventListener('click', () => setMode('gift'));
+
+  // Unknown birth time toggle
+  document.getElementById('unknownTime').addEventListener('change', (e) => {
+    const input = document.getElementById('timeA');
+    input.disabled = e.target.checked;
+    input.style.opacity = e.target.checked ? '0.45' : '1';
+  });
+
+  // System tabs & interactive nodes
+  document.querySelectorAll('.sys-tab').forEach(btn => {
+    btn.addEventListener('click', () => selectSystem(btn.getAttribute('data-sys')));
+  });
+  document.querySelectorAll('.clickable-node, .pillar-btn').forEach(el => {
+    el.addEventListener('click', () => selectNode(el.getAttribute('data-node')));
+  });
+
+  applyLang();
+</script>
+</body>
+</html>
